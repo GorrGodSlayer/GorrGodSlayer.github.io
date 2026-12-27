@@ -1,0 +1,5 @@
+# GD Agency
+# Website by Alessandro Rogatski
+
+User-agent: *
+Allow: /
