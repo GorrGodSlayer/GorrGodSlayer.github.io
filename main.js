@@ -83,46 +83,15 @@ $('[data-open=reel]').addEventListener('click', () => { reel.showModal(); film.c
 $('[data-close]', reel).addEventListener('click', () => reel.close());
 reel.addEventListener('close', () => film.pause());
 
-/* Enlarged photo */
-const box = $('#zoom'), big = $('img', box);
-let set = [], at = 0;
-const show = i => {
-  at = (i + set.length) % set.length;
-  big.src = set[at].href;
-  big.alt = $('img', set[at]).alt;
-  $('.tools span', box).textContent = `${at + 1} / ${set.length}`;
-};
-for (const a of $$('.ph')) a.addEventListener('click', e => {
-  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-  e.preventDefault();
-  set = $$(`.ph[data-g="${a.dataset.g}"]`);
-  box.classList.toggle('warm', a.dataset.g === 'riad');
-  show(set.indexOf(a));
-  box.showModal();
-});
-const go = n => n ? show(at + n) : box.close();
-for (const b of $$('[data-go]', box)) b.addEventListener('click', () => go(+b.dataset.go));
-box.addEventListener('keydown', e => {
-  if (e.key === 'ArrowLeft') go(-1);
-  if (e.key === 'ArrowRight') go(1);
-});
-let x0 = null;
-big.addEventListener('pointerdown', e => { x0 = e.pointerType === 'touch' ? e.clientX : null; });
-big.addEventListener('pointerup', e => {
-  if (x0 !== null && Math.abs(e.clientX - x0) > 50) go(e.clientX < x0 ? 1 : -1);
-  x0 = null;
-});
-box.addEventListener('close', () => { set[at]?.focus({ preventScroll: true }); big.removeAttribute('src'); });
-
 /* One video with sound at a time */
 const players = $$('video[controls]');
 for (const v of players) v.addEventListener('play', () => { for (const o of players) if (o !== v && !o.muted) o.pause(); });
 
 /* Contact details from config.js */
-const todo = () => Object.assign(document.createElement('span'), { className: 'todo', textContent: 'coming soon' });
+const todo = () => Object.assign(document.createElement('span'), { className: 'todo', textContent: 'in arrivo' });
 const rows = [
   ['Email', GD.email, v => `mailto:${v}`],
-  ['Phone', GD.phone, v => `tel:${v.replace(/[^+\d]/g, '')}`],
+  ['Telefono', GD.phone, v => `tel:${v.replace(/[^+\d]/g, '')}`],
   ['Instagram', GD.instagram, v => `https://www.instagram.com/${encodeURIComponent(v.replace(/^@/, ''))}/`]
 ];
 for (const [name, val, href] of rows) {
@@ -133,8 +102,18 @@ for (const [name, val, href] of rows) {
   div.append(dt, dd);
   $('#details').append(div);
 }
-if (GD.vat !== null) $('#vat').append('VAT no. ', GD.vat || todo());
+if (GD.vat !== null) $('#vat').append('P. IVA ', GD.vat || todo());
 $('#year').textContent = new Date().getFullYear();
+
+/* Models log in on Lumia (config.js): the link shows once Lumia has portfolios.
+   "Talent" opens them as soon as one is approved there */
+if (GD.lumia) {
+  fetch(`${GD.lumia}/api/public/talent`).then(r => r.ok ? r.json() : null).then(d => {
+    if (!d?.talent) return;
+    for (const a of $$('.for-models')) { a.href = `${GD.lumia}/#portfolio`; a.hidden = false; }
+    if (d.talent.length) for (const a of $$('a[href="#talent"], a#talent')) a.href = 'talent.html';
+  }).catch(() => {});   // Lumia can't be reached: the links stay as they are
+}
 
 /* The Talent card preselects its box in the form */
 for (const a of $$('[data-pick]')) a.addEventListener('click', () => { $(`.pick input[value="${a.dataset.pick}"]`).checked = true; });
@@ -143,25 +122,19 @@ for (const a of $$('[data-pick]')) a.addEventListener('click', () => { $(`.pick 
 const compose = d => {
   const colon = root.lang === 'fr' ? '\u00a0: ' : ': ';
   const what = d.getAll('service').map(say).join(', ');
-  const facts = [['Services', what], ['When', d.get('when')], ['Where', d.get('where')]]
+  const facts = [['Servizi', what], ['Quando', d.get('when')], ['Dove', d.get('where')]]
     .filter(([, v]) => v).map(([k, v]) => say(k) + colon + v).join('\r\n');
   const body = [d.get('message'), facts, d.get('name')].filter(Boolean).join('\r\n\r\n');
-  const subject = say('New project') + (what && colon + what);
+  const subject = say('Nuovo progetto') + (what && colon + what);
   return `mailto:${GD.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 };
 $('#brief').addEventListener('submit', e => {
   e.preventDefault();
   const tell = (...words) => { $('#status').replaceChildren(...words); translate($('#status')); };
-  if (!GD.email) { tell('GD Agency’s email address is missing: add it in config.js.'); return; }
+  if (!GD.email) { tell('Manca l’indirizzo email di GD Agency: inseriscilo in config.js.'); return; }
   location.href = compose(new FormData(e.target));
-  tell('If your email app didn’t open, write to', ` ${GD.email}.`);
+  tell('Se l’app di posta non si è aperta, scrivici a', ` ${GD.email}.`);
 });
 
-/* Language switch, in the bar and in the phone menu */
-const flags = $$('[data-lang]');
-const mark = () => { for (const b of flags) b.setAttribute('aria-pressed', b.dataset.lang === root.lang); };
-for (const b of flags) b.addEventListener('click', () => { setLang(b.dataset.lang); mark(); });
-translate();
-mark();
-root.classList.remove('wait');
+startLangs();
 }
