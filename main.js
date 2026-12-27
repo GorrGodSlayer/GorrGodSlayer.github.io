@@ -141,17 +141,27 @@ for (const a of $$('[data-pick]')) a.addEventListener('click', () => { $(`.pick 
 
 /* The form writes an email in the visitor's own mail app; the site sends and stores nothing */
 const compose = d => {
-  const what = d.getAll('service').join(', ');
+  const colon = root.lang === 'fr' ? '\u00a0: ' : ': ';
+  const what = d.getAll('service').map(say).join(', ');
   const facts = [['Services', what], ['When', d.get('when')], ['Where', d.get('where')]]
-    .filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join('\r\n');
+    .filter(([, v]) => v).map(([k, v]) => say(k) + colon + v).join('\r\n');
   const body = [d.get('message'), facts, d.get('name')].filter(Boolean).join('\r\n\r\n');
-  const subject = what ? `New project: ${what}` : 'New project';
+  const subject = say('New project') + (what && colon + what);
   return `mailto:${GD.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 };
 $('#brief').addEventListener('submit', e => {
   e.preventDefault();
-  if (!GD.email) { $('#status').textContent = "GD Agency's email address is missing: add it in config.js."; return; }
+  const tell = (...words) => { $('#status').replaceChildren(...words); translate($('#status')); };
+  if (!GD.email) { tell('GD Agency’s email address is missing: add it in config.js.'); return; }
   location.href = compose(new FormData(e.target));
-  $('#status').textContent = `If your mail app didn't open, write to ${GD.email}.`;
+  tell('If your mail app didn’t open, write to', ` ${GD.email}.`);
 });
+
+/* Language switch, in the bar and in the phone menu */
+const flags = $$('[data-lang]');
+const mark = () => { for (const b of flags) b.setAttribute('aria-pressed', b.dataset.lang === root.lang); };
+for (const b of flags) b.addEventListener('click', () => { setLang(b.dataset.lang); mark(); });
+translate();
+mark();
+root.classList.remove('wait');
 }
