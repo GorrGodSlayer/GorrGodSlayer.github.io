@@ -1,5 +1,5 @@
 /* GD Agency's contact details: fill in the quotes and save.
-   ""    = the site shows "to be added"
+   ""    = the site shows "coming soon"
    null  = the line is left out */
 const GD = {
   email: "info@gdagency.it",

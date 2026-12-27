@@ -119,7 +119,7 @@ const players = $$('video[controls]');
 for (const v of players) v.addEventListener('play', () => { for (const o of players) if (o !== v && !o.muted) o.pause(); });
 
 /* Contact details from config.js */
-const todo = () => Object.assign(document.createElement('span'), { className: 'todo', textContent: 'to be added' });
+const todo = () => Object.assign(document.createElement('span'), { className: 'todo', textContent: 'coming soon' });
 const rows = [
   ['Email', GD.email, v => `mailto:${v}`],
   ['Phone', GD.phone, v => `tel:${v.replace(/[^+\d]/g, '')}`],
@@ -133,7 +133,7 @@ for (const [name, val, href] of rows) {
   div.append(dt, dd);
   $('#details').append(div);
 }
-if (GD.vat !== null) $('#vat').append('P. IVA ', GD.vat || todo());
+if (GD.vat !== null) $('#vat').append('VAT no. ', GD.vat || todo());
 $('#year').textContent = new Date().getFullYear();
 
 /* The Talent card preselects its box in the form */
@@ -154,7 +154,7 @@ $('#brief').addEventListener('submit', e => {
   const tell = (...words) => { $('#status').replaceChildren(...words); translate($('#status')); };
   if (!GD.email) { tell('GD Agency’s email address is missing: add it in config.js.'); return; }
   location.href = compose(new FormData(e.target));
-  tell('If your mail app didn’t open, write to', ` ${GD.email}.`);
+  tell('If your email app didn’t open, write to', ` ${GD.email}.`);
 });
 
 /* Language switch, in the bar and in the phone menu */

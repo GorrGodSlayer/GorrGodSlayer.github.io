@@ -1,86 +1,88 @@
 /* Site languages. The English text lives in index.html; this file holds the other three:
      "English text": ["Italian", "French", "German"]
+   Each language is written on its own, not word for word, so the lines need not match exactly.
    If you change an English text in index.html, change it here too, or that line stays in English.
+   The motto "All ready, just enjoy" is left out on purpose: it stays in English everywhere.
    \u00a0 is a space that never breaks across lines (French puts one before : ? !). */
 const WORDS = {
   // Bar and menu
-  "Skip to the work": ["Vai ai lavori", "Aller aux projets", "Zu den Projekten"],
+  "Skip to the work": ["Vai ai lavori", "Aller aux réalisations", "Zu den Projekten"],
   "GD Agency, home": ["GD Agency, inizio pagina", "GD Agency, accueil", "GD Agency, Startseite"],
   "Main": ["Principale", "Principale", "Hauptnavigation"],
   "Language": ["Lingua", "Langue", "Sprache"],
-  "Home": ["Home", "Accueil", "Home"],
-  "Work": ["Lavori", "Projets", "Projekte"],
-  "About": ["Chi siamo", "À propos", "Über uns"],
+  "Home": ["Home", "Accueil", "Start"],
+  "Work": ["Lavori", "Réalisations", "Projekte"],
+  "About": ["Chi siamo", "L’agence", "Agentur"],
   "Services": ["Servizi", "Services", "Leistungen"],
-  "Talent": ["Talent", "Talents", "Talente"],
+  "Talent": ["Talent", "Talents", "Talents"],
   "Location": ["Dove siamo", "Nous trouver", "Standort"],
   "Contact": ["Contatti", "Contact", "Kontakt"],
   "Menu": ["Menu", "Menu", "Menü"],
   "Close": ["Chiudi", "Fermer", "Schließen"],
 
   // Opening screen and statement
-  "Creative strategy that drives results": ["Strategia creativa che porta risultati", "Une stratégie créative qui donne des résultats", "Kreative Strategie, die Ergebnisse bringt"],
-  "All ready, just enjoy": ["Tutto pronto, goditela", "Tout est prêt, profitez", "Alles bereit, einfach genießen"],
-  "At GD Agency, strategy meets design to help brands grow with confidence.": ["In GD Agency la strategia incontra il design per far crescere i brand con sicurezza.", "Chez GD Agency, stratégie et design se rencontrent pour faire grandir les marques.", "Bei GD Agency trifft Strategie auf Design, damit Marken selbstbewusst wachsen."],
+  "Creative strategy that drives results": ["Creatività che porta risultati", "La création au service des résultats", "Kreative Ideen, die wirken"],
+  "At GD Agency, strategy meets design to help brands grow with confidence.": ["In GD Agency uniamo strategia e design per far crescere i brand.", "Chez GD Agency, nous allions stratégie et design pour faire grandir les marques.", "Bei GD Agency verbinden wir Strategie und Design, damit Marken wachsen können."],
 
   // Services ("Collaborative" and "Process" are two lines of one title)
-  "Our Services": ["I nostri servizi", "Nos services", "Unsere Leistungen"],
-  "We shoot it, cut it and put it online, for events, products and companies.": ["Scattiamo, giriamo, montiamo e mettiamo online, per eventi, prodotti e aziende.", "Nous filmons, photographions, montons et mettons en ligne, pour les événements, les produits et les entreprises.", "Wir fotografieren, filmen, schneiden und bringen es online, für Events, Produkte und Unternehmen."],
-  "eCommerce": ["eCommerce", "E-commerce", "E-Commerce"],
+  "Our Services": ["I nostri servizi", "Nos services", "Was wir machen"],
+  "Photography, video and websites for events, products and companies.": ["Foto, video e siti web per eventi, prodotti e aziende.", "Photo, vidéo et sites web pour vos événements, vos produits et votre entreprise.", "Fotos, Videos und Websites für Events, Produkte und Unternehmen."],
+  "eCommerce": ["E-commerce", "E-commerce", "E-Commerce"],
   "Video": ["Video", "Vidéo", "Video"],
-  "Collaborative": ["Processo", "Processus", "Kollaborativer"],
-  "Process": ["collaborativo", "collaboratif", "Prozess"],
+  "Collaborative": ["Un lavoro", "Un travail", "Echte"],
+  "Process": ["di squadra", "d’équipe", "Teamarbeit"],
 
   // Work
-  "Selected Work": ["Lavori selezionati", "Projets sélectionnés", "Ausgewählte Projekte"],
-  "Concert photography": ["Fotografia di concerti", "Photographie de concert", "Konzertfotografie"],
-  "Street portraits": ["Ritratti in strada", "Portraits de rue", "Straßenporträts"],
-  "Still life": ["Still life", "Nature morte", "Still Life"],
-  "Company film": ["Video aziendale", "Film d’entreprise", "Unternehmensfilm"],
-  "Event video": ["Video evento", "Vidéo d’événement", "Eventvideo"],
-  "Hospitality photography": ["Fotografia per l’ospitalità", "Photographie d’hôtellerie", "Hotelfotografie"],
+  "Selected Work": ["I nostri lavori", "Nos réalisations", "Ausgewählte Projekte"],
+  "Concert photography": ["Foto live", "Photo de concert", "Konzertfotografie"],
+  "Street style": ["Street style", "Street style", "Street Style"],
+  "Product photography": ["Still life", "Photo produit", "Produktfotografie"],
+  "Corporate film": ["Video aziendale", "Film d’entreprise", "Imagefilm"],
+  "Event video": ["Video dell’evento", "Vidéo événementielle", "Eventvideo"],
+  "Hotel photography": ["Foto per hotel", "Photo hôtelière", "Hotelfotografie"],
   "Website": ["Sito web", "Site web", "Website"],
 
   // Contact
-  "Tell us what you’re working on": ["Raccontaci a cosa stai lavorando", "Dites-nous sur quoi vous travaillez", "Erzählen Sie uns, woran Sie arbeiten"],
-  "What do you need?": ["Di cosa hai bisogno?", "De quoi avez-vous besoin\u00a0?", "Was brauchen Sie?"],
-  "Photography": ["Fotografia", "Photographie", "Fotografie"],
+  "Tell us about your project": ["Raccontaci il tuo progetto", "Parlez-nous de votre projet", "Was haben Sie vor?"],
+  "What do you need?": ["Cosa ti serve?", "De quoi avez-vous besoin\u00a0?", "Worum geht es?"],
+  "Photography": ["Foto", "Photo", "Foto"],
   "Name": ["Nome", "Nom", "Name"],
-  "When": ["Quando", "Quand", "Wann"],
-  "Where": ["Dove", "Où", "Wo"],
+  "When": ["Quando", "Date", "Termin"],
+  "Where": ["Dove", "Lieu", "Ort"],
   "Message": ["Messaggio", "Message", "Nachricht"],
-  "Write the email": ["Scrivi l’email", "Écrire l’e-mail", "E-Mail schreiben"],
-  "Opens your mail app with the message ready to send.": ["Apre la tua app di posta con il messaggio pronto da inviare.", "Ouvre votre messagerie avec le message prêt à envoyer.", "Öffnet Ihre Mail-App mit der fertigen Nachricht."],
-  "If your mail app didn’t open, write to": ["Se la tua app di posta non si è aperta, scrivi a", "Si votre messagerie ne s’est pas ouverte, écrivez à", "Falls sich Ihre Mail-App nicht geöffnet hat, schreiben Sie an"],
+  "Email us": ["Scrivici", "Nous écrire", "E-Mail schreiben"],
+  "Your email app opens with the message ready to send.": ["Si apre la tua app di posta con il messaggio già pronto.", "Votre messagerie s’ouvre avec le message déjà prêt.", "Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht."],
+  "If your email app didn’t open, write to": ["Se l’app di posta non si è aperta, scrivici a", "Si votre messagerie ne s’est pas ouverte, écrivez-nous à", "Falls sich nichts geöffnet hat, schreiben Sie uns an"],
   "GD Agency’s email address is missing: add it in config.js.": ["Manca l’indirizzo email di GD Agency: inseriscilo in config.js.", "L’adresse e-mail de GD Agency est manquante\u00a0: ajoutez-la dans config.js.", "Die E-Mail-Adresse von GD Agency fehlt: bitte in config.js eintragen."],
-  "New project": ["Nuovo progetto", "Nouveau projet", "Neues Projekt"],
+  "New project": ["Nuovo progetto", "Nouveau projet", "Projektanfrage"],
   "Email": ["Email", "E-mail", "E-Mail"],
   "Phone": ["Telefono", "Téléphone", "Telefon"],
-  "to be added": ["da inserire", "à compléter", "wird ergänzt"],
+  "coming soon": ["in arrivo", "à venir", "folgt in Kürze"],
 
-  // Closing screen ("Art Director +" and "Brand Design" are two lines of one title)
-  "Play reel": ["Guarda il reel", "Voir le reel", "Reel ansehen"],
-  "Based in Milan": ["Con sede a Milano", "Basés à Milan", "Mit Sitz in Mailand"],
-  "Art Director +": ["Art Director +", "Direction artistique +", "Art Director +"],
-  "Brand Design": ["Brand Design", "Design de marque", "Brand Design"],
+  // Closing screen ("Art Direction +" and "Brand Design" are two lines of one title)
+  "Play reel": ["Guarda lo showreel", "Voir le showreel", "Showreel ansehen"],
+  "Based in Milan": ["Siamo a Milano", "Basée à Milan", "In Mailand zu Hause"],
+  "Art Direction +": ["Art Direction +", "Direction artistique +", "Art Direction +"],
+  "Brand Design": ["Brand Design", "Identité de marque", "Markendesign"],
+  "VAT no.": ["P. IVA", "N° de TVA", "USt-IdNr."],
   "Back to top": ["Torna su", "Haut de page", "Nach oben"],
 
   // Project pages
-  "Concert photography. The stage changes colour and the pictures follow it.": ["Fotografia di concerti. Il palco cambia colore e le foto lo seguono.", "Photographie de concert. La scène change de couleur et les images la suivent.", "Konzertfotografie. Die Bühne wechselt die Farbe und die Bilder folgen ihr."],
-  "Concert photography. Close-ups, raised arms and a hug in front of the big screen.": ["Fotografia di concerti. Primi piani, braccia alzate e un abbraccio davanti al maxischermo.", "Photographie de concert. Gros plans, bras levés et une étreinte devant l’écran géant.", "Konzertfotografie. Nahaufnahmen, erhobene Arme und eine Umarmung vor der großen Leinwand."],
-  "Street portraits among guests, photographers and umbrellas.": ["Ritratti in strada tra ospiti, fotografi e ombrelli.", "Portraits de rue parmi les invités, les photographes et les parapluies.", "Straßenporträts zwischen Gästen, Fotografen und Regenschirmen."],
-  "Street portraits. Faces, fabric and detail in daylight.": ["Ritratti in strada. Volti, tessuti e dettagli alla luce del giorno.", "Portraits de rue. Visages, matières et détails à la lumière du jour.", "Straßenporträts. Gesichter, Stoffe und Details bei Tageslicht."],
-  "Company event with a presentation, a talk and live cooking. Three edits: full, short and vertical.": ["Evento aziendale con presentazione, talk e cucina dal vivo. Tre montaggi: integrale, breve e verticale.", "Événement d’entreprise avec présentation, conférence et cuisine en direct. Trois montages\u00a0: intégral, court et vertical.", "Firmenevent mit Präsentation, Talk und Live-Cooking. Drei Schnittfassungen: lang, kurz und vertikal."],
-  "Full video, 1 min 18 s": ["Video integrale, 1 min 18 s", "Vidéo intégrale, 1 min 18 s", "Lange Fassung, 1 Min. 18 Sek."],
-  "Vertical, 39 s": ["Verticale, 39 s", "Verticale, 39 s", "Vertikal, 39 Sek."],
+  "Live on stage, from red to violet.": ["Live sul palco, dal rosso al viola.", "Sur scène, du rouge au violet.", "Live auf der Bühne, von Rot bis Violett."],
+  "Live on stage: close-ups, lights and a hug.": ["Live sul palco: primi piani, luci e un abbraccio.", "Sur scène\u00a0: gros plans, lumières et une accolade.", "Live auf der Bühne: Nahaufnahmen, Licht und eine Umarmung."],
+  "Street style among guests, photographers and umbrellas.": ["Street style tra invitati, fotografi e ombrelli.", "Street style entre invités, photographes et parapluies.", "Street Style zwischen Gästen, Fotografen und Regenschirmen."],
+  "Street style in daylight: faces, fabrics and details.": ["Street style alla luce del giorno: volti, tessuti, dettagli.", "Street style en lumière naturelle\u00a0: visages, matières, détails.", "Street Style bei Tageslicht: Gesichter, Stoffe, Details."],
+  "A company event with a presentation, a talk and live cooking. In three versions: full, short and vertical.": ["Un evento aziendale tra presentazione, talk e show cooking. In tre versioni: lunga, breve e verticale.", "Un événement d’entreprise avec présentation, échanges et cuisine en direct. En trois versions\u00a0: longue, courte et verticale.", "Ein Firmenevent mit Präsentation, Talk und Live-Cooking. In drei Fassungen: lang, kurz und im Hochformat."],
+  "Full version, 1 min 18 s": ["Versione lunga, 1 min 18 s", "Version longue, 1 min 18 s", "Langfassung, 1:18 Min."],
+  "Vertical version, 39 s": ["Versione verticale, 39 s", "Version verticale, 39 s", "Hochformat, 39 Sek."],
   "Short version, 42 s": ["Versione breve, 42 s", "Version courte, 42 s", "Kurzfassung, 42 Sek."],
-  "Still life for Old Tom Gin and Dry Gin: on stone, cut out and on white.": ["Still life per Old Tom Gin e Dry Gin: su pietra, scontornati e su bianco.", "Natures mortes pour Old Tom Gin et Dry Gin\u00a0: sur pierre, détourées et sur fond blanc.", "Still Life für Old Tom Gin und Dry Gin: auf Stein, freigestellt und auf Weiß."],
-  "Company film. The workshop, the technical office and the headquarters of an HVAC and refrigeration company.": ["Video aziendale. L’officina, l’ufficio tecnico e la sede di un’azienda di climatizzazione e refrigerazione.", "Film d’entreprise. L’atelier, le bureau d’études et le siège d’une entreprise de climatisation et de réfrigération.", "Unternehmensfilm. Werkstatt, technisches Büro und Hauptsitz eines Unternehmens für Klima- und Kältetechnik."],
-  "Rooms, pool and vineyards, from the ground and from the air.": ["Camere, piscina e vigneti, da terra e dall’alto.", "Chambres, piscine et vignes, vues du sol et du ciel.", "Zimmer, Pool und Weinberge, vom Boden und aus der Luft."],
-  "Website. The group’s history, products, references and support in one place.": ["Sito web. Storia, prodotti, referenze e assistenza del gruppo in un unico posto.", "Site web. L’histoire, les produits, les références et l’assistance du groupe au même endroit.", "Website. Geschichte, Produkte, Referenzen und Support der Gruppe an einem Ort."],
+  "Two gins, Old Tom and Dry: on stone, on white and cut out.": ["Due gin, Old Tom e Dry: su pietra, su fondo bianco e scontornati.", "Deux gins, Old Tom et Dry\u00a0: sur pierre, sur fond blanc et détourés.", "Zwei Gins, Old Tom und Dry: auf Stein, auf Weiß und freigestellt."],
+  "Inside an air conditioning and refrigeration company: the workshop, the technical office and the headquarters.": ["Dentro un’azienda di climatizzazione e refrigerazione: l’officina, l’ufficio tecnico e la sede.", "Dans les coulisses d’une entreprise de climatisation et de réfrigération\u00a0: l’atelier, le bureau d’études et le siège.", "Einblick in ein Unternehmen für Klima- und Kältetechnik: Werkstatt, Planung und Firmensitz."],
+  "Rooms, pool and vineyards, from the ground and from the air.": ["Camere, piscina e vigneti, visti da terra e dall’alto.", "Les chambres, la piscine et les vignes, au sol et vues du ciel.", "Zimmer, Pool und Weinberge, am Boden und aus der Luft."],
+  "The group’s history, products, references and support, all in one place.": ["Storia, prodotti, referenze e assistenza: tutto il gruppo in un solo sito.", "L’histoire du groupe, ses produits, ses références et son assistance, réunis sur un seul site.", "Geschichte, Produkte, Referenzen und Support der Gruppe auf einer Website."],
 
   // Page description for search engines
-  "GD Agency, Milan. Photography, video and websites for events, products and companies.": ["GD Agency, Milano. Fotografia, video e siti web per eventi, prodotti e aziende.", "GD Agency, Milan. Photographie, vidéo et sites web pour les événements, les produits et les entreprises.", "GD Agency, Mailand. Fotografie, Video und Websites für Events, Produkte und Unternehmen."],
+  "GD Agency, Milan. Photography, video and websites for events, products and companies.": ["GD Agency, Milano. Foto, video e siti web per eventi, prodotti e aziende.", "GD Agency, à Milan. Photo, vidéo et sites web pour les événements, les produits et les entreprises.", "GD Agency, Mailand. Fotos, Videos und Websites für Events, Produkte und Unternehmen."],
 
   // Descriptions of pictures, videos and controls, for people who use a screen reader
   "Portrait of a woman with her eyes lowered, long blonde hair and a dark coat, seen through ribbed glass": ["Ritratto di una donna con gli occhi bassi, lunghi capelli biondi e cappotto scuro, vista attraverso un vetro rigato", "Portrait d’une femme aux yeux baissés, longs cheveux blonds et manteau sombre, vue à travers un verre cannelé", "Porträt einer Frau mit gesenktem Blick, langem blondem Haar und dunklem Mantel, durch geriffeltes Glas gesehen"],
@@ -145,7 +147,8 @@ const translate = (root = document.documentElement) => {
     if (!english.has(node)) english.set(node, {});
     const was = english.get(node)[name] ??= now;
     const key = was.trim().replace(/\s+/g, ' ');
-    if (key) put(was.replace(/^(\s*)[^]*?(\s*)$/, (_, a, b) => a + say(key) + b));
+    const word = say(key);
+    put(word === key ? was : was.replace(/^(\s*)[^]*?(\s*)$/, (_, a, b) => a + word + b));
   };
   const texts = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   for (let n; n = texts.nextNode();) if (!n.parentElement.closest('script, style, noscript')) swap(n, 'text', n.nodeValue, v => { n.nodeValue = v; });

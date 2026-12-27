@@ -54,7 +54,7 @@ button { cursor: pointer; }
 .ag { font-size: min(7.9vw, 13.8svh); letter-spacing: -.055em; }
 .line, .ready { position: absolute; z-index: 1; color: #fff; text-shadow: 0 0 26px rgb(20 38 33 / .5); }
 .line { left: var(--side); top: 35%; font: italic 400 clamp(23px, 2vw, 34px)/1.1 "Instrument Serif", Georgia, serif; letter-spacing: 0; }
-.ready { right: var(--side); top: 18%; max-width: 18ch; text-wrap: balance; text-align: right; text-transform: uppercase; font-size: clamp(22px, 2.1vw, 36px); font-weight: 500; line-height: 1.12; letter-spacing: -.03em; }
+.ready { right: var(--side); top: 18%; max-width: 9ch; width: min-content; min-width: 9.2ch; text-align: right; text-transform: uppercase; font-size: clamp(22px, 2.1vw, 36px); font-weight: 500; line-height: 1.12; letter-spacing: -.03em; }
 @media (min-width: 1601px), (min-resolution: 1.5dppx) and (min-width: 1100px) {
   .photo { background-image: var(--shade), url(media/hero-2400.webp); }
   .heat { background-image: url(media/hero-heat-2400.webp); }
@@ -63,6 +63,7 @@ button { cursor: pointer; }
 /* About: the statement, with pictures drifting in round it */
 .about { position: relative; background: #000; min-height: 135svh; display: grid; place-items: center; overflow: clip; }
 .say { position: relative; z-index: 1; font-size: clamp(33px, 5.5vw, 92px); font-weight: 500; letter-spacing: -.045em; line-height: 1.17; text-align: center; max-width: 11.6em; padding-inline: 18px; text-wrap: balance; }
+.say:lang(de) { max-width: 10.4em; }
 .scatter { position: absolute; inset: 0; }
 .scatter img { position: absolute; height: auto; rotate: var(--r); }
 .scatter img:nth-child(1) { width: 17vw; left: 4.5vw; top: 15%; --r: 14deg; --fx: -30vw; --fy: 10vh; aspect-ratio: 5 / 6; object-fit: cover; object-position: 70% 50%; }
@@ -218,7 +219,7 @@ figcaption { font-size: 15px; padding-top: 8px; }
   .gd { font-size: 55vw; } .ag { font-size: 20.4vw; align-self: flex-end; }
   .line { top: 22.5%; max-width: 7.5em; } .ready { top: 12.5%; }
 }
-@media (max-width: 1250px) { .roles { margin-right: var(--side); } }
+@media (max-width: 1400px) { .roles { margin-right: var(--side); } }
 @media (max-width: 1000px) { .links, .bar .langs { display: none; } .menu-btn { display: block; } }
 @media (max-width: 860px) {
   :root { --bar: 64px; }
