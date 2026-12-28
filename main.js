@@ -13,7 +13,7 @@ const spy = new IntersectionObserver(es => {
     if (a.hash === `#${e.target.id}`) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
   }
 }, { rootMargin: '-45% 0px -50%' });
-for (const id of ['home', 'about', 'services', 'work', 'contact', 'location']) spy.observe($(`#${id}`));
+for (const id of ['home', 'about', 'services', 'models', 'work', 'contact', 'location']) spy.observe($(`#${id}`));
 for (const a of $$('#menu a')) a.addEventListener('click', () => $('#menu').hidePopover());
 
 /* Silent clips run only while visible, and not at all with reduced motion */
@@ -106,13 +106,21 @@ if (GD.vat !== null) $('#vat').append('P. IVA ', GD.vat || todo());
 $('#year').textContent = new Date().getFullYear();
 
 /* Models log in on Lumia (config.js): the link shows once Lumia has portfolios.
-   "Talent" opens them as soon as one is approved there */
+   As soon as one is approved there, the models get their own section and "Talent" leads to it */
+const HOME_FACES = 8;   // more than these: the rest is on talent.html
 if (GD.lumia) {
   fetch(`${GD.lumia}/api/public/talent`).then(r => r.ok ? r.json() : null).then(d => {
     if (!d?.talent) return;
     for (const a of $$('.for-models')) { a.href = `${GD.lumia}/#portfolio`; a.hidden = false; }
-    if (d.talent.length) for (const a of $$('a[href="#talent"], a#talent')) a.href = 'talent.html';
-  }).catch(() => {});   // Lumia can't be reached: the links stay as they are
+    if (!d.talent.length) return;
+    const models = $('#models');
+    $('.faces', models).append(...faces(d.talent.slice(0, HOME_FACES)));
+    $('.more', models).hidden = d.talent.length <= HOME_FACES;
+    models.hidden = false;
+    const card = $('#talent');   // #talent is the card until there are models, then their section
+    card.removeAttribute('id'); card.href = '#talent'; models.id = 'talent';
+    if (location.hash === '#talent') models.scrollIntoView({ behavior: 'instant' });
+  }).catch(() => {});   // Lumia can't be reached: the page stays as it is
 }
 
 /* The Talent card preselects its box in the form */

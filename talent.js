@@ -4,14 +4,6 @@
 const main = document.querySelector('#talents');
 const slug = new URLSearchParams(location.search).get('m');
 
-/* Build an element: h('p', { className: 'x' }, 'text', another) */
-const h = (tag, props = {}, ...kids) => {
-  const el = Object.assign(document.createElement(tag), props);
-  el.append(...kids.flat().filter(k => k));
-  return el;
-};
-/* What people wrote themselves: shown as it is, never translated */
-const typed = (text, tag = 'span', props = {}) => h(tag, { translate: false, ...props }, String(text));
 const show = (...kids) => { main.replaceChildren(...kids); translate(main); };
 const message = (title, text, ...more) => show(h('h1', {}, title), h('p', { className: 'sub' }, text), ...more);
 
@@ -32,15 +24,11 @@ const get = async path => {
   if (!r.ok) throw new Error(`${path}: ${r.status}`);
   return r.json();
 };
-const photo = p => `${GD.lumia}/api/public/photos/${p.id}`;
 
 const list = async () => {
   const people = (await get('talent'))?.talent ?? [];
   if (!people.length) return message('Talent', 'I primi portfolio arrivano presto.');
-  show(h('h1', {}, 'Talent'), h('div', { className: 'faces' }, people.map((p, n) =>
-    h('a', { className: 'face', href: `talent.html?m=${encodeURIComponent(p.slug)}` },
-      h('img', { src: photo(p.cover), width: p.cover.w, height: p.cover.h, alt: '', loading: n < 4 ? 'eager' : 'lazy', decoding: 'async' }),
-      h('span', {}, typed(p.name, 'b'), p.city && typed(p.city))))));
+  show(h('h1', {}, 'Talent'), h('div', { className: 'faces' }, faces(people, 4)));
 };
 
 const one = async () => {

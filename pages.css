@@ -9,14 +9,6 @@
 .foot { grid-area: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 26px var(--side); font-size: 15px; background: var(--black); color: #c4c4c4; }
 .foot a:not([hidden]) { display: inline-block; padding-block: 6px; text-underline-offset: 4px; }
 
-/* Talent: the list */
-.faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(160px, 22vw)), 1fr)); gap: 28px var(--gap); margin-top: clamp(32px, 5vw, 76px); }
-.face { text-decoration: none; }
-.face img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 25%; background: #1a1a1a; }
-.face span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding-top: 10px; color: #c4c4c4; overflow-wrap: anywhere; }
-.face b { font-size: clamp(20px, 1.8vw, 28px); font-weight: 500; letter-spacing: -.035em; color: #fff; }
-.face:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-
 /* Talent: one portfolio */
 .who { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 34rem); gap: 28px 5vw; align-items: end; margin-bottom: clamp(32px, 4.6vw, 72px); }
 .page dl { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 16px 20px; }
@@ -33,4 +25,4 @@
 
 @media (max-width: 1000px) { .page .links { display: none; } .page .langs { margin-left: auto; } }
 @media (max-width: 860px) { .who { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 480px) { .page .bar { gap: 12px; } .page .langs button { padding-inline: 5px; } .faces { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .page .bar { gap: 12px; } .page .langs button { padding-inline: 5px; } }
