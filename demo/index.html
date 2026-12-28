@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lumia, demo</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Dove sono i tuoi modelli e tecnici, le ore lavorate, quanto è dovuto e le ricevute da rimborsare.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17181C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Lumia">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=15">
+<script src="server.js" defer></script>
+<script src="app.js?v=15" defer></script>
+</head>
+<body>
+
+<!-- ============ Sign in / first-run setup ============ -->
+<div class="auth" id="auth" hidden>
+  <div class="auth-art">
+    <div class="wordmark"><b>Lumia<i>.</i></b><span id="auth-site">Registro dell'agenzia</span></div>
+    <h2>Convocazione.<br>Fine.<br><em>Pagato.</em></h2>
+    <div class="callsheet" aria-hidden="true">
+      <div><span>Convocazione</span><b>06:00</b></div>
+      <div><span>Posizione</span><b>Piazza Duomo 20, Milano</b></div>
+      <div><span>Fine</span><b>14:30 · 8,5 h</b></div>
+      <div><span>Ricevute</span><b>Taxi · 1 foto</b></div>
+    </div>
+  </div>
+  <div class="auth-form">
+    <form id="login-form" novalidate>
+      <h1 id="li-title">Accedi</h1>
+      <p id="li-sub">Usa l'account che ti ha dato la tua agenzia.</p>
+      <div class="field"><label for="li-user">Nome utente</label><input id="li-user" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+      <div class="field"><label for="li-pass">Password</label><input id="li-pass" type="password" autocomplete="current-password" required></div>
+      <div class="err" id="li-err" hidden></div>
+      <button class="btn primary block" type="submit" id="li-btn">Accedi</button>
+      <p class="other-site" id="li-signup" hidden>Non hai un account? <a href="#" id="go-signup">Registrati</a></p>
+      <p class="other-site" id="li-other" hidden></p>
+    </form>
+    <form id="signup-form" novalidate hidden>
+      <h1>Registrati</h1>
+      <p id="sg-sub">Per modelli/e e tecnici. L'ufficio approva l'iscrizione prima che tu possa entrare.</p>
+      <div class="field"><label for="sg-name">Nome e cognome</label><input id="sg-name" autocomplete="name" maxlength="80" required></div>
+      <div class="field" id="sg-wants-wrap"><label for="sg-wants">Lavoro come</label><select id="sg-wants"><option value="model">Modello/a</option><option value="technician">Tecnico</option></select></div>
+      <div class="field"><label for="sg-phone">Telefono</label><input id="sg-phone" type="tel" autocomplete="tel" maxlength="40"></div>
+      <div class="field"><label for="sg-user">Nome utente</label><input id="sg-user" autocomplete="username" autocapitalize="none" spellcheck="false" required><span class="hint">Va bene anche la tua email.</span></div>
+      <div class="field"><label for="sg-pass">Password</label><input id="sg-pass" type="password" autocomplete="new-password" minlength="8" required><span class="hint">Almeno 8 caratteri.</span></div>
+      <div class="err" id="sg-err" hidden></div>
+      <button class="btn primary block" type="submit" id="sg-btn">Crea account</button>
+      <p class="other-site">Hai già un account? <a href="#" id="go-login">Accedi</a></p>
+    </form>
+    <form id="setup-form" novalidate hidden>
+      <h1>Configura la tua agenzia</h1>
+      <p>Crea il primo account amministratore. Il resto della squadra potrai aggiungerlo dopo.</p>
+      <div class="field" id="su-code-wrap" hidden><label for="su-code">Codice di attivazione</label><input id="su-code" autocomplete="one-time-code" autocapitalize="none" spellcheck="false"><span class="hint">Il codice monouso che hai ricevuto insieme a questo sito.</span></div>
+      <div class="field"><label for="su-name">Il tuo nome</label><input id="su-name" autocomplete="name" required></div>
+      <div class="field"><label for="su-user">Nome utente</label><input id="su-user" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+      <div class="field"><label for="su-pass">Password</label><input id="su-pass" type="password" autocomplete="new-password" minlength="8" required><span class="hint">Almeno 8 caratteri.</span></div>
+      <div class="err" id="su-err" hidden></div>
+      <button class="btn primary block" type="submit" id="su-btn">Crea account amministratore</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ Customers, and people waiting for approval ============ -->
+<div class="portal" id="portal" hidden>
+  <header class="portal-top">
+    <span class="wordmark"><b>Lumia<i>.</i></b><span id="pt-kind">Clienti</span></span>
+    <span class="portal-me"><b id="pt-name"></b><button class="btn sm" type="button" id="pt-pass">Password</button><button class="btn sm" type="button" id="pt-out">Esci</button></span>
+  </header>
+  <main class="portal-main" id="pt-main"></main>
+</div>
+<dialog id="d-request">
+  <form class="sheet-form" novalidate>
+    <div class="sheet-head"><h3>Richiedi persone</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body">
+      <div class="field"><label for="rq-title">Per cosa</label><input id="rq-title" maxlength="120" placeholder="Shooting catalogo primavera" autocomplete="off" required></div>
+      <div class="grid2">
+        <div class="field"><label for="rq-date">Data</label><input id="rq-date" type="date" required></div>
+        <div class="field"><label for="rq-end">Fino a</label><input id="rq-end" type="date"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="rq-call">Dalle</label><input id="rq-call" type="time"></div>
+        <div class="field"><label for="rq-wrap">Alle</label><input id="rq-wrap" type="time"></div>
+      </div>
+      <div class="field"><label for="rq-loc">Luogo</label><input id="rq-loc" maxlength="200" placeholder="Via Tortona 27, Milano" autocomplete="off"></div>
+      <div class="grid2">
+        <div class="field"><label for="rq-models">Modelli/e</label><input id="rq-models" type="number" min="0" max="50" step="1" inputmode="numeric" value="1"></div>
+        <div class="field"><label for="rq-techs">Tecnici</label><input id="rq-techs" type="number" min="0" max="50" step="1" inputmode="numeric" value="0"></div>
+      </div>
+      <div class="field"><label for="rq-notes">Note</label><textarea id="rq-notes" rows="3" maxlength="1000" placeholder="Stile, taglie, attrezzatura, orari particolari…"></textarea></div>
+      <div class="err" id="rq-err" hidden></div>
+      <div class="sheet-foot">
+        <button class="btn" type="button" data-close>Annulla</button>
+        <button class="btn primary" type="submit">Invia richiesta</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- ============ App ============ -->
+<div class="app" id="app" hidden>
+  <aside class="rail">
+    <a class="wordmark" href="#"><b>Lumia<i>.</i></b><span id="today"></span></a>
+    <nav class="nav" aria-label="Sezioni">
+      <a href="#calendar" data-tab="calendar" id="nav-cal"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M7.5 13.5h3M7.5 16.5h6"/></svg><span>Calendario</span><b class="count" id="nav-req" hidden></b></a>
+      <a class="admin" href="#jobs" data-tab="jobs"><svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5h6v2.5M3.5 12.5h17"/></svg><span>Lavori</span></a>
+      <a href="#team" data-tab="team" id="nav-team"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.6-.4 4.6 1.2 5 4.3"/></svg><span>Persone</span><b class="count" id="nav-pf" hidden></b></a>
+      <a href="#hours" data-tab="hours"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Ore</span><b class="count" id="nav-hrs" hidden></b></a>
+      <a href="#receipts" data-tab="receipts"><svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg><span>Ricevute</span><b class="count" id="nav-rec" hidden></b></a>
+      <a class="admin" href="#payments" data-tab="payments"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12.5" rx="2"/><path d="M3 10h18M7 15h3"/></svg><span>Pagamenti</span></a>
+      <a class="admin" href="#agency" data-tab="agency"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>Agenzia</span></a>
+    </nav>
+    <div class="rail-foot">
+      <button class="sync" id="sync" type="button" data-state="ok" title="Sincronizza ora"><span class="dot"></span><span id="sync-txt">Aggiornato</span></button>
+      <div class="me-row"><div class="me-chip" id="me-chip"></div><a class="gear" href="#settings" data-tab="settings" title="Impostazioni" aria-label="Impostazioni"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Impostazioni</span></a></div>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div class="banner" id="banner" hidden><span id="banner-txt"></span><button class="btn sm" type="button" id="banner-btn" hidden></button></div>
+
+    <section data-view="team">
+      <div class="view-head">
+        <div><h1>Persone</h1><p class="admin">Chi è dove, quanto ha lavorato e quanto gli è dovuto.</p><p class="staff-only">Chi è dove oggi. Le tue ore e i tuoi compensi sono nella tua pagina.</p></div>
+        <div class="view-actions"><a class="btn admin" href="#portfolio">Portfolio</a><button class="btn primary admin" type="button" data-act="add-person"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Aggiungi persona</button></div>
+      </div>
+      <div class="summary" id="summary"></div>
+      <div id="queue-strip"></div>
+      <div class="filters">
+        <div class="seg" role="group" aria-label="Mostra" id="role-seg">
+          <button type="button" data-role="all" aria-pressed="true">Tutti</button>
+          <button type="button" data-role="model" aria-pressed="false">Modelli</button>
+          <button type="button" data-role="technician" aria-pressed="false">Tecnici</button>
+          <button class="admin" type="button" data-role="owed" aria-pressed="false">Da pagare</button>
+        </div>
+        <span class="grow"></span>
+        <input class="input search" id="q" type="search" placeholder="Cerca nome o posizione" aria-label="Cerca persone">
+      </div>
+      <div id="board"></div>
+    </section>
+
+    <section data-view="calendar" hidden>
+      <div class="view-head">
+        <div><h1>Calendario</h1><p class="admin">Dove sono modelli e tecnici, giorno per giorno: lavori prenotati, ore registrate e posizioni segnalate.</p><p class="staff-only">I tuoi lavori e i posti dove sei stato, giorno per giorno.</p></div>
+        <div class="view-actions">
+          <button class="btn cal-listonly" type="button" data-act="job-export"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Esporta</button>
+          <button class="btn primary admin" type="button" data-act="job-add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nuovo lavoro</button>
+        </div>
+      </div>
+      <div class="cal-bar">
+        <div class="seg" role="group" aria-label="Vista" id="cal-seg">
+          <button type="button" data-cv="day" aria-pressed="false">Giorno</button>
+          <button type="button" data-cv="week" aria-pressed="true">Settimana</button>
+          <button type="button" data-cv="month" aria-pressed="false">Mese</button>
+          <button type="button" data-cv="list" aria-pressed="false">Elenco</button>
+        </div>
+        <div class="cal-nav cal-gridonly">
+          <button class="btn sm icon" type="button" data-cal="prev" aria-label="Periodo precedente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="btn sm" type="button" data-cal="today">Oggi</button>
+          <button class="btn sm icon" type="button" data-cal="next" aria-label="Periodo successivo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          <h2 class="cal-title" id="cal-title" aria-live="polite"></h2>
+        </div>
+        <span class="grow"></span>
+        <label class="notes-tgl"><input type="checkbox" class="notes-on"><span>Mostra note</span></label>
+        <select class="admin cal-gridonly" id="cal-role" aria-label="Chi mostrare"><option value="">Tutti</option><option value="model">Modelli</option><option value="technician">Tecnici</option></select>
+      </div>
+      <div class="cal-gridonly" id="cal"></div>
+      <div class="cal-listonly">
+        <div class="filters">
+        <div class="seg admin" role="group" aria-label="Mostra" id="job-seg">
+          <button type="button" data-jv="list" aria-pressed="true">Prenotazioni</button>
+          <button type="button" data-jv="requests" aria-pressed="false">Richieste</button>
+          <button type="button" data-jv="clients" aria-pressed="false">Clienti</button>
+          <button type="button" data-jv="archive" aria-pressed="false">Archivio</button>
+        </div>
+        <span class="grow"></span>
+        <input class="input search" id="job-q" type="search" placeholder="Cerca cliente, lavoro o luogo" aria-label="Cerca lavori">
+      </div>
+        <div id="jobs"></div>
+      </div>
+    </section>
+
+    <section data-view="jobs" hidden>
+      <div class="view-head">
+        <div><h1>Lavori</h1><p>Ogni lavoro con cliente, persone e a che punto sono i pagamenti.</p></div>
+        <div class="view-actions"><button class="btn" type="button" data-act="job-export"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Esporta</button><button class="btn primary" type="button" data-act="job-add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nuovo lavoro</button></div>
+      </div>
+      <div class="filters">
+        <select id="lv-status" aria-label="Stato"></select>
+        <label class="notes-tgl"><input type="checkbox" class="notes-on"><span>Mostra note</span></label>
+        <span class="grow"></span>
+        <input class="input search" id="lv-q" type="search" placeholder="Cerca lavoro, cliente o persona" aria-label="Cerca lavori">
+      </div>
+      <div id="lv"></div>
+    </section>
+
+    <section data-view="me" hidden>
+      <div id="mypage"></div>
+    </section>
+
+    <section data-view="portfolio" hidden>
+      <div id="portfolio"></div>
+    </section>
+
+    <section data-view="hours" hidden>
+      <div class="view-head">
+        <div><h1>Ore</h1><p>Ogni convocazione e fine, con la tariffa concordata.</p></div>
+        <div class="view-actions">
+          <button class="btn" type="button" data-export="hours"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Esporta</button>
+          <button class="btn primary" type="button" data-act="add-shift"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Registra ore</button>
+        </div>
+      </div>
+      <div class="filters">
+        <select id="h-person" aria-label="Persona"></select>
+        <select id="h-month" aria-label="Mese"></select>
+      </div>
+      <div id="queue"></div>
+      <div id="hours"></div>
+    </section>
+
+    <section data-view="receipts" hidden>
+      <div class="view-head">
+        <div><h1>Ricevute</h1><p>Spese pagate di tasca propria, in attesa di rimborso.</p></div>
+        <div class="view-actions">
+          <button class="btn" type="button" data-export="receipts"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Esporta</button>
+          <button class="btn primary" type="button" data-act="add-receipt"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Aggiungi ricevuta</button>
+        </div>
+      </div>
+      <div class="filters">
+        <div class="seg" role="group" aria-label="Mostra" id="rec-seg">
+          <button type="button" data-rs="pending" aria-pressed="true">Da rimborsare</button>
+          <button type="button" data-rs="reimbursed" aria-pressed="false">Rimborsate</button>
+          <button type="button" data-rs="all" aria-pressed="false">Tutte</button>
+        </div>
+        <select id="r-person" aria-label="Persona"></select>
+        <select id="r-cat" aria-label="Categoria"></select>
+      </div>
+      <div id="receipts"></div>
+    </section>
+
+    <section data-view="payments" hidden>
+      <div class="view-head">
+        <div><h1>Pagamenti</h1><p>I soldi usciti e cosa hanno coperto.</p></div>
+        <div class="view-actions">
+          <button class="btn" type="button" data-export="payments"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Esporta</button>
+          <button class="btn" type="button" data-act="statement"><svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5"/></svg>Estratti conto</button>
+          <button class="btn primary admin" type="button" data-act="add-payment"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Registra pagamento</button>
+        </div>
+      </div>
+      <div class="filters"><select id="p-person" aria-label="Persona"></select></div>
+      <div id="payments"></div>
+    </section>
+
+    <section data-view="agency" hidden>
+      <div class="view-head">
+        <div><h1>Agenzia</h1><p>Quanto ci devono i clienti, quanto paghiamo alla squadra e quanto resta.</p></div>
+        <div class="view-actions"><button class="btn" type="button" data-act="job-export"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Esporta</button></div>
+      </div>
+      <div id="ag-now"></div>
+      <section class="panel ag-trend">
+        <div class="ag-h"><h2>Andamento</h2></div>
+        <div class="ag-ctl">
+          <label>Periodo<select id="ag-period"></select></label>
+          <label>Dal<input id="ag-from" type="date"></label>
+          <label>Al<input id="ag-to" type="date"></label>
+          <label>Intervallo<select id="ag-unit"></select></label>
+        </div>
+        <p class="ag-note" id="ag-note" role="status" hidden></p>
+        <div id="ag-legend"></div>
+        <div class="ag-plot" id="ag-plot"></div>
+        <div class="ag-tip" id="ag-tip" hidden></div>
+        <p class="hint">Clienti e profitto: lavori conclusi in quell'intervallo. Profitto = quanto paga il cliente meno compensi e ricevute, anche se non ancora pagati. Pagato alla squadra: uscite in quei giorni, ricevute rimborsate comprese.</p>
+        <details class="more" id="ag-table"><summary>Vedi i numeri</summary><div id="ag-table-in"></div></details>
+      </section>
+      <div class="ag-h ag-ch"><h2>Clienti</h2><div class="seg" role="group" aria-label="Mostra" id="ag-seg"><button type="button" data-ag="due" aria-pressed="true">Da incassare</button><button type="button" data-ag="all" aria-pressed="false">Tutti</button></div></div>
+      <div id="ag-clients"></div>
+    </section>
+
+    <section data-view="settings" hidden>
+      <div class="view-head"><div><h1>Impostazioni</h1><p>Il tuo account, questo dispositivo e gli accessi della squadra.</p></div></div>
+      <div class="settings" id="settings"></div>
+    </section>
+  </main>
+
+  <button class="fab" id="fab" type="button" aria-label="Aggiungi"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+
+<!-- ============ Sheets ============ -->
+<dialog id="d-quick">
+  <div class="sheet-head"><h3>Aggiungi</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sheet-body"><div class="quick" id="quick"></div></div>
+</dialog>
+
+<dialog id="d-person">
+  <form class="sheet-form" novalidate>
+    <div class="sheet-head"><h3 id="pf-title">Aggiungi persona</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body">
+      <div class="field"><label for="pf-name">Nome e cognome</label><input id="pf-name" autocomplete="off" required></div>
+      <div class="grid2">
+        <div class="field"><label for="pf-role">Ruolo</label><select id="pf-role"><option value="model">Modello/a</option><option value="technician">Tecnico</option></select></div>
+        <div class="field" id="pf-paytype-wrap"><label for="pf-paytype">Pagato</label><select id="pf-paytype"><option value="hourly">A ore</option><option value="day">A giornata</option></select></div>
+      </div>
+      <p class="hint" id="pf-jobpay">Il compenso dei modelli si indica su ogni lavoro.</p>
+      <fieldset class="terms" id="pf-terms-wrap">
+        <legend>Condizioni di pagamento</legend>
+        <div class="grid2">
+          <div class="field" id="pf-day-wrap" hidden><label for="pf-dayrate">Tariffa giornaliera</label><input id="pf-dayrate" class="money-in" type="number" min="0" step="0.01" inputmode="decimal"></div>
+          <div class="field"><label for="pf-rate">Tariffa oraria</label><input id="pf-rate" class="money-in" type="number" min="0" step="0.01" inputmode="decimal" required></div>
+        </div>
+        <details class="more" id="pf-more"><summary>Mezza giornata e straordinario</summary>
+        <div class="grid2" id="pf-half-wrap" hidden>
+          <div class="field"><label for="pf-halfrate">Tariffa mezza giornata</label><input id="pf-halfrate" class="money-in" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Facoltativa"></div>
+          <div class="field"><label for="pf-halfunder">Per turni sotto le</label><span class="unit"><input id="pf-halfunder" class="money-in" type="number" min="0" max="24" step="0.25" inputmode="decimal" placeholder="5"><span>h</span></span></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="pf-otafter">Straordinario oltre</label><span class="unit"><input id="pf-otafter" class="money-in" type="number" min="0" max="24" step="0.25" inputmode="decimal" placeholder="Nessuno"><span>h</span></span></div>
+          <div class="field"><label for="pf-otmult">Lo straordinario paga</label><span class="unit"><input id="pf-otmult" class="money-in" type="number" min="1" max="5" step="0.05" inputmode="decimal" placeholder="1.5"><span>× tariffa</span></span></div>
+        </div>
+        </details>
+        <p class="hint" id="pf-terms"></p>
+      </fieldset>
+      <div class="field"><label for="pf-spec">Specialità</label><input id="pf-spec" placeholder="Sfilata, editoriale, luci, trucco e parrucco…" autocomplete="off"></div>
+      <div class="field"><label for="pf-loc">Posizione attuale</label><input id="pf-loc" placeholder="Piazza Duomo 20, Milano" autocomplete="off"></div>
+      <div class="field"><label for="pf-phone">Telefono</label><input id="pf-phone" type="tel" autocomplete="off"></div>
+      <fieldset class="terms" id="pf-coords"><legend>Coordinate di pagamento</legend>
+        <div class="field"><label for="pf-holder">Intestatario del conto</label><input id="pf-holder" placeholder="Nome e cognome, o la ditta" autocomplete="off"></div>
+        <div class="field"><label for="pf-iban">IBAN</label><input id="pf-iban" class="mono" placeholder="IT60 X054 2811 1010 0000 0123 456" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+        <div class="field"><label for="pf-other">Altro</label><textarea id="pf-other" rows="2" placeholder="PayPal, Satispay, oppure a chi pagare al posto suo (agenzia madre, società…)"></textarea></div>
+        <p class="hint">Facoltative. Le vedono solo l'ufficio e la persona stessa, che può anche aggiornarle dalla sua pagina.</p>
+      </fieldset>
+      <div class="err" id="pf-err" hidden></div>
+      <div class="sheet-foot">
+        <button class="btn danger left" type="button" id="pf-del" hidden>Elimina</button>
+        <button class="btn" type="button" data-close>Annulla</button>
+        <button class="btn primary" type="submit">Salva</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-loc">
+  <form class="sheet-form" novalidate>
+    <div class="sheet-head"><h3>Dov'è <span id="lf-who"></span>?</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body">
+      <div class="field" id="lf-person-wrap"><label for="lf-person">Persona</label><select id="lf-person"></select></div>
+      <div class="places" id="lf-places"></div>
+      <div class="field"><label for="lf-loc">Posizione</label><input id="lf-loc" placeholder="Sul set — Piazza Duomo, Milano" autocomplete="off"><span class="hint">Lascia vuoto se non lo sai.</span></div>
+      <div class="err" id="lf-err" hidden></div>
+      <div class="sheet-foot">
+        <button class="btn" type="button" data-close>Annulla</button>
+        <button class="btn primary" type="submit">Salva posizione</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-shift">
+  <form class="sheet-form" novalidate>
+    <div class="sheet-head"><h3 id="sf-title">Registra ore</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body">
+      <div class="field"><label for="sf-person">Chi ha lavorato</label><select id="sf-person"></select></div>
+      <div class="grid3">
+        <div class="field"><label for="sf-date">Data</label><input id="sf-date" type="date" required></div>
+        <div class="field"><label for="sf-start">Convocazione</label><input id="sf-start" type="time"></div>
+        <div class="field"><label for="sf-end">Fine</label><input id="sf-end" type="time"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="sf-hours">Ore</label><input id="sf-hours" class="money-in" type="number" min="0" step="0.25" inputmode="decimal" required></div>
+        <div class="field"><label for="sf-rate">Tariffa oraria</label><input id="sf-rate" class="money-in" type="number" min="0" step="0.01" inputmode="decimal" required></div>
+      </div>
+      <div class="field"><label for="sf-jobid">Prenotazione</label><select id="sf-jobid"></select></div>
+      <div class="field"><label for="sf-job">Lavoro o cliente</label><input id="sf-job" placeholder="Lookbook primavera" autocomplete="off"></div>
+      <div class="field"><label for="sf-loc">Posizione</label><input id="sf-loc" placeholder="Dove si è svolto il lavoro" autocomplete="off"></div>
+      <div class="calc" id="sf-calc" hidden></div>
+      <div class="err" id="sf-err" hidden></div>
+      <div class="sheet-foot">
+        <button class="btn danger left" type="button" id="sf-del" hidden>Elimina</button>
+        <button class="btn" type="button" data-close>Annulla</button>
+        <button class="btn primary" type="submit">Salva ore</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-receipt">
+  <form class="sheet-form" novalidate>
+    <div class="sheet-head"><h3>Aggiungi ricevuta</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body">
+      <div class="capture" id="rf-capture">
+        <button type="button" id="rf-cam"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.5h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg>Scatta foto</button>
+        <button type="button" id="rf-pick"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.6"/><path d="M20 15.5l-4.5-4.5L6 20"/></svg>Scegli file</button>
+      </div>
+      <div class="preview" id="rf-preview" hidden></div>
+      <input type="file" id="rf-cam-in" accept="image/*" capture="environment" hidden>
+      <input type="file" id="rf-file-in" accept="image/*,application/pdf" hidden>
+      <div class="field"><label for="rf-person">Chi ha pagato</label><select id="rf-person"></select></div>
+      <div class="grid2">
+        <div class="field"><label for="rf-amount">Importo</label><input id="rf-amount" class="money-in" type="number" min="0" step="0.01" inputmode="decimal" required></div>
+        <div class="field"><label for="rf-date">Data</label><input id="rf-date" type="date" required></div>
+      </div>
+      <div class="field"><label for="rf-desc">A cosa serviva</label><input id="rf-desc" placeholder="Taxi per Malpensa, convocazione alle 06:00" autocomplete="off"></div>
+      <div class="field"><label for="rf-cat">Categoria</label><select id="rf-cat"></select></div>
+      <div class="field"><label for="rf-job">Lavoro</label><select id="rf-job"></select><span class="hint">Collegando un lavoro, la ricevuta rientra nei costi di quel lavoro.</span></div>
+      <div class="err" id="rf-err" hidden></div>
+      <div class="sheet-foot">
+        <button class="btn" type="button" data-close>Annulla</button>
+        <button class="btn primary" type="submit">Salva ricevuta</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-view" class="wide">
+  <div class="sheet-head"><h3 id="vw-title">Ricevuta</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sheet-body viewer" id="vw-body"></div>
+</dialog>
+
+<dialog id="d-pay">
+  <form class="sheet-form" novalidate>
+    <div class="sheet-head"><h3>Registra pagamento</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body">
+      <div class="field"><label for="yf-person">Pagato a</label><select id="yf-person"></select></div>
+      <div class="calc" id="yf-bal"></div>
+      <div class="paycoords" id="yf-coords"></div>
+      <div class="field" id="yf-job-wrap" hidden><label for="yf-job">Per il lavoro</label><select id="yf-job"></select><span class="hint">Così il lavoro risulta pagato per questa persona.</span></div>
+      <p class="jnote paynote" id="yf-jobnote" hidden></p>
+      <div class="grid2">
+        <div class="field"><label for="yf-amount">Compensi pagati</label><input id="yf-amount" class="money-in" type="number" min="0" step="0.01" inputmode="decimal"></div>
+        <div class="field"><label for="yf-date">Data</label><input id="yf-date" type="date" required></div>
+      </div>
+      <div class="field"><label for="yf-method">Metodo</label><select id="yf-method"><option value="Bank transfer">Bonifico</option><option value="Cash">Contanti</option><option value="Card">Carta</option><option value="Other">Altro</option></select></div>
+      <label class="check" id="yf-rec-wrap" hidden><input type="checkbox" id="yf-rec" checked><span id="yf-rec-lbl"></span></label>
+      <div class="field"><label for="yf-note">Nota</label><input id="yf-note" placeholder="Fattura 2026-114" autocomplete="off"></div>
+      <div class="err" id="yf-err" hidden></div>
+      <div class="sheet-foot">
+        <button class="btn" type="button" data-close>Annulla</button>
+        <button class="btn primary" type="submit">Registra pagamento</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-detail" class="wide">
+  <div class="sheet-head"><h3 id="dt-title"></h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sheet-body detail" id="dt-body"></div>
+</dialog>
+
+<dialog id="d-portfolio" class="wide">
+  <div class="sheet-head"><h3 id="pr-title">Portfolio</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sheet-body" id="pr-body"></div>
+</dialog>
+
+<dialog id="d-statement" class="wide">
+  <div class="sheet-head"><h3>Estratto conto</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sheet-body">
+    <div class="st-ctl">
+      <div class="field st-who"><label for="st-person">Persona</label><select id="st-person"></select></div>
+      <div class="field st-when"><span class="lbl">Periodo</span>
+        <div class="st-period">
+          <div class="seg" role="group" aria-label="Periodo" id="st-mode"><button type="button" data-mode="month" aria-pressed="true">Mese</button><button type="button" data-mode="range" aria-pressed="false">Personalizzato</button></div>
+          <select id="st-month" aria-label="Mese"></select>
+          <span class="st-range" id="st-range" hidden><input type="date" id="st-from" aria-label="Dal"><span>al</span><input type="date" id="st-to" aria-label="Al"></span>
+        </div>
+      </div>
+    </div>
+    <div class="st-acts">
+      <button class="btn sm" type="button" id="st-print"><svg viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H4.5v-7h15v7H17"/><path d="M7 14h10v6H7z"/></svg>Stampa</button>
+      <button class="btn sm" type="button" id="st-html"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>HTML</button>
+      <button class="btn sm" type="button" id="st-csv"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>CSV</button>
+      <button class="btn quiet sm end admin" type="button" id="st-all" title="Una riga per persona per questo periodo">Tutti · CSV</button>
+    </div>
+    <div class="st-stage" id="st-doc"></div>
+  </div>
+</dialog>
+
+<dialog id="d-account">
+  <form class="sheet-form" novalidate>
+    <div class="sheet-head"><h3 id="af-title">Aggiungi accesso</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body">
+      <div class="field" id="af-name-wrap"><label for="af-name">Nome</label><input id="af-name" autocomplete="off"></div>
+      <div class="field" id="af-user-wrap"><label for="af-user">Nome utente</label><input id="af-user" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+      <div class="field" id="af-role-wrap"><label for="af-role">Accesso</label>
+        <select id="af-role"><option value="staff">Collaboratore — registra ore, ricevute e posizioni</option><option value="client">Cliente — richiede persone e vede chi gli è stato inviato</option><option value="admin">Amministratore — gestisce anche persone, tariffe e pagamenti</option></select></div>
+      <div class="field" id="af-company-wrap" hidden><label for="af-company">Cliente</label><input id="af-company" maxlength="80" autocomplete="off" placeholder="Maison Verdi"><span class="hint">Vedrà i lavori registrati per questo cliente.</span></div>
+      <div class="field"><label for="af-pass" id="af-pass-lbl">Password</label><input id="af-pass" type="text" autocomplete="new-password" spellcheck="false"><span class="hint">Almeno 8 caratteri. Comunicala in privato.</span></div>
+      <div class="err" id="af-err" hidden></div>
+      <div class="sheet-foot">
+        <button class="btn" type="button" data-close>Annulla</button>
+        <button class="btn primary" type="submit" id="af-btn">Crea accesso</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-password">
+  <form class="sheet-form" novalidate>
+    <div class="sheet-head"><h3>Cambia la tua password</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body">
+      <div class="field"><label for="cp-cur">Password attuale</label><input id="cp-cur" type="password" autocomplete="current-password"></div>
+      <div class="field"><label for="cp-new">Nuova password</label><input id="cp-new" type="password" autocomplete="new-password"><span class="hint">Almeno 8 caratteri.</span></div>
+      <div class="err" id="cp-err" hidden></div>
+      <div class="sheet-foot">
+        <button class="btn" type="button" data-close>Annulla</button>
+        <button class="btn primary" type="submit">Cambia password</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- Jobs: detail and form -->
+<dialog id="d-job" class="wide">
+  <div class="sheet-head"><h3 id="jd-title"></h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sheet-body detail" id="jd-body"></div>
+</dialog>
+
+<dialog id="d-jobform">
+  <form class="sheet-form" novalidate>
+    <div class="sheet-head"><h3 id="jf-title">Nuovo lavoro</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body">
+      <div class="grid2">
+        <div class="field"><label for="jf-client">Cliente</label><input id="jf-client" list="jf-clients" placeholder="Maison Verdi" autocomplete="off"><datalist id="jf-clients"></datalist></div>
+        <div class="field"><label for="jf-name">Lavoro</label><input id="jf-name" placeholder="Lookbook primavera" autocomplete="off"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="jf-date">Data</label><input id="jf-date" type="date" required></div>
+        <div class="field"><label for="jf-end">Fino a</label><input id="jf-end" type="date"></div>
+        <div class="field"><label for="jf-call">Convocazione</label><input id="jf-call" type="time"></div>
+        <div class="field"><label for="jf-wrap">Fine</label><input id="jf-wrap" type="time"></div>
+      </div>
+      <div class="field"><label for="jf-loc">Posizione</label><input id="jf-loc" placeholder="Piazza Duomo 20, Milano" autocomplete="off"></div>
+      <label class="chk absent-chk"><input type="checkbox" id="jf-nomodel"><span><b>Modella assente</b><span class="hint">Il lavoro esiste anche senza modella: la puoi prenotare più tardi togliendo questo segno.</span></span></label>
+      <div class="field"><span class="lbl">Prenotati</span><div class="pick" id="jf-people"></div>
+        <div class="pick-add" id="jf-new-row"><input id="jf-new" aria-label="Nome e cognome del nuovo modello" placeholder="Nuovo modello: nome e cognome" autocomplete="off" enterkeyhint="done"><button class="btn" type="button" id="jf-new-add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Aggiungi modello</button></div></div>
+      <fieldset class="terms" id="jf-pay-wrap"><legend>Compenso dei modelli per questo lavoro</legend><div class="payrows" id="jf-pay"></div><p class="hint" id="jf-pay-hint"></p>
+        <div class="field"><label for="jf-paynote">Note sui pagamenti</label><textarea id="jf-paynote" rows="2" placeholder="Es.: il compenso di Giulia va alla sua agenzia; il cliente paga i modelli direttamente"></textarea><span class="hint">Solo per l'ufficio. Compare in Lavori, nel lavoro e quando registri un pagamento.</span></div></fieldset>
+      <fieldset class="terms" id="jf-more"><legend>Quanto paga il cliente all'agenzia</legend>
+      <div class="grid2">
+        <div class="field"><label for="jf-billing">Il cliente paga</label><select id="jf-billing"><option value="flat">Un compenso fisso</option><option value="hourly">Per ora lavorata</option></select></div>
+        <div class="field"><label for="jf-amount" id="jf-amount-lbl">Compenso</label><input id="jf-amount" class="money-in" type="number" min="0" step="0.01" inputmode="decimal"></div>
+      </div>
+      <div class="field"><label for="jf-cpays">I modelli li paga</label><select id="jf-cpays"><option value="agency">L'agenzia (il cliente paga tutto all'agenzia)</option><option value="models">Il cliente, direttamente ai modelli</option></select><span class="hint">Se li paga il cliente, i loro compensi non contano tra quanto dobbiamo né tra i costi, e l'importo qui sopra è solo la parte dell'agenzia. L'email al cliente gli dice a chi pagare, con le coordinate dalla scheda dei modelli.</span></div>
+      <div class="field"><label for="jf-inv">Fattura</label><select id="jf-inv"><option value="not invoiced">Non fatturato</option><option value="invoiced">Fatturato</option><option value="paid">Pagato</option></select></div>
+      </fieldset>
+      <div class="field"><label for="jf-notes">Note</label><textarea id="jf-notes" rows="3" placeholder="Guardaroba, parcheggio, a chi chiedere sul set"></textarea></div>
+      <div class="err" id="jf-err" hidden></div>
+      <div class="sheet-foot">
+        <button class="btn danger left" type="button" id="jf-del" hidden>Elimina</button>
+        <button class="btn" type="button" data-close>Annulla</button>
+        <button class="btn primary" type="submit">Salva lavoro</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-coords">
+  <form class="sheet-form" novalidate>
+    <div class="sheet-head"><h3>Coordinate di pagamento</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body">
+      <p class="hint" id="co-who"></p>
+      <div class="field"><label for="co-holder">Intestatario del conto</label><input id="co-holder" placeholder="Nome e cognome, o la ditta" autocomplete="off"></div>
+      <div class="field"><label for="co-iban">IBAN</label><input id="co-iban" class="mono" placeholder="IT60 X054 2811 1010 0000 0123 456" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+      <div class="field"><label for="co-other">Altro</label><textarea id="co-other" rows="3" placeholder="PayPal, Satispay, oppure a chi pagare al posto mio (agenzia madre, società…)"></textarea></div>
+      <p class="hint">Le vedono solo l'ufficio e la persona stessa.</p>
+      <div class="err" id="co-err" hidden></div>
+      <div class="sheet-foot"><button class="btn" type="button" data-close>Annulla</button><button class="btn primary" type="submit">Salva coordinate</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-client">
+  <form class="sheet-form" novalidate>
+    <div class="sheet-head"><h3>Dati di fatturazione</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body">
+      <p class="hint">Cliente: <b id="cl-name"></b>. Servono all'amministrazione per la fattura.</p>
+      <div class="field"><label for="cl-company">Ragione sociale</label><input id="cl-company" maxlength="160" autocomplete="off"></div>
+      <div class="grid2">
+        <div class="field"><label for="cl-vat">Partita IVA</label><input id="cl-vat" class="mono" maxlength="20" autocapitalize="characters" spellcheck="false" autocomplete="off"></div>
+        <div class="field"><label for="cl-cf">Codice fiscale</label><input id="cl-cf" class="mono" maxlength="20" autocapitalize="characters" spellcheck="false" autocomplete="off"></div>
+      </div>
+      <div class="field"><label for="cl-address">Indirizzo</label><input id="cl-address" maxlength="200" autocomplete="off" placeholder="Via Roma 1"></div>
+      <div class="grid3">
+        <div class="field"><label for="cl-city">Città</label><input id="cl-city" maxlength="80" autocomplete="off"></div>
+        <div class="field"><label for="cl-zip">CAP</label><input id="cl-zip" maxlength="12" inputmode="numeric" autocomplete="off"></div>
+        <div class="field"><label for="cl-province">Provincia</label><input id="cl-province" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="MI"></div>
+      </div>
+      <div class="field"><label for="cl-country">Paese</label><input id="cl-country" maxlength="60" autocomplete="off"></div>
+      <div class="grid2">
+        <div class="field"><label for="cl-sdi">Codice destinatario (SDI)</label><input id="cl-sdi" class="mono" maxlength="7" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="0000000"></div>
+        <div class="field"><label for="cl-pec">PEC</label><input id="cl-pec" maxlength="120" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="off"></div>
+      </div>
+      <div class="field"><label for="cl-email">Email per i pagamenti</label><input id="cl-email" maxlength="300" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="amministrazione@cliente.it"><span class="hint">Dove arrivano l'«Email al cliente» e i promemoria automatici. Più indirizzi separati da una virgola.</span></div>
+      <div class="field"><label for="cl-contact">Referente</label><input id="cl-contact" maxlength="120" autocomplete="off" placeholder="Nome di chi riceve l'email"></div>
+      <label class="check"><input type="checkbox" id="cl-noremind"><span>Non inviare promemoria automatici di pagamento a questo cliente</span></label>
+      <div class="field"><label for="cl-notes">Note per la fattura</label><textarea id="cl-notes" rows="2" maxlength="1000" placeholder="Es.: indicare il numero d'ordine 4500123"></textarea></div>
+      <div class="err" id="cl-err" hidden></div>
+      <div class="sheet-foot"><button class="btn" type="button" data-close>Annulla</button><button class="btn primary" type="submit">Salva</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-invoice">
+  <form class="sheet-form" novalidate>
+    <div class="sheet-head"><h3>Chiedi la fattura all'amministrazione</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body">
+      <p class="hint">Cliente: <b id="iv-who"></b></p>
+      <div id="iv-data"></div>
+      <span class="lbl">Lavori da fatturare</span>
+      <div class="kp-jobs" id="iv-jobs"></div>
+      <div class="calc" id="iv-total"></div>
+      <div class="field"><label for="iv-note">Nota per l'amministrazione</label><textarea id="iv-note" rows="2" maxlength="2000" placeholder="Es.: fattura con split payment, scadenza 30 giorni"></textarea></div>
+      <label class="check"><input type="checkbox" id="iv-mark" checked><span>Segna i lavori come «Fatturato»</span></label>
+      <p class="hint" id="iv-to"></p>
+      <iframe id="iv-prev" class="mail-prev" sandbox="" title="Anteprima dell'email" hidden></iframe>
+      <div class="err" id="iv-err" hidden></div>
+      <div class="sheet-foot"><button class="btn" type="button" id="iv-preview">Anteprima</button><button class="btn primary" type="submit" id="iv-send">Invia all'amministrazione</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-cmail">
+  <form class="sheet-form" novalidate>
+    <div class="sheet-head"><h3>Email al cliente</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body">
+      <p class="hint">Cliente: <b id="cm-who"></b>. Gli dice cosa deve pagare e a chi, e quali pagamenti abbiamo già ricevuto.</p>
+      <div class="field"><label for="cm-to">A</label><input id="cm-to" inputmode="email" autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="amministrazione@cliente.it"></div>
+      <div class="field"><label for="cm-msg">Messaggio</label><textarea id="cm-msg" rows="3" maxlength="3000" placeholder="Facoltativo. Es.: ecco il riepilogo dei lavori di novembre."></textarea></div>
+      <span class="lbl">Da pagare</span>
+      <div class="kp-jobs" id="cm-owe"></div>
+      <span class="lbl">Pagamenti già ricevuti</span>
+      <div class="kp-jobs" id="cm-paid"></div>
+      <div id="cm-warn"></div>
+      <iframe id="cm-prev" class="mail-prev" sandbox="" title="Anteprima dell'email" hidden></iframe>
+      <div class="err" id="cm-err" hidden></div>
+      <div class="sheet-foot"><button class="btn" type="button" id="cm-preview">Anteprima</button><button class="btn primary" type="submit" id="cm-send">Invia al cliente</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-prmprev">
+  <form class="sheet-form" novalidate>
+    <div class="sheet-head"><h3>Anteprima del promemoria</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body">
+      <p class="hint">Oggetto: <b id="pp-subject"></b></p>
+      <iframe id="pp-prev" class="mail-prev" sandbox="" title="Anteprima dell'email"></iframe>
+      <div class="sheet-foot"><button class="btn" type="button" data-close>Chiudi</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-kpaid">
+  <form class="sheet-form" novalidate>
+    <div class="sheet-head"><h3>Il cliente ha pagato</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body">
+      <p class="hint" id="kp-who"></p>
+      <div class="kp-jobs" id="kp-jobs"></div>
+      <div class="calc" id="kp-total"></div>
+      <div class="grid2">
+        <div class="field"><label for="kp-date">Pagato il</label><input id="kp-date" type="date" required></div>
+        <div class="field"><label for="kp-method">Come</label><select id="kp-method"><option value="Bank transfer">Bonifico</option><option value="Cash">Contanti</option><option value="Card">Carta</option><option value="Other">Altro</option></select></div>
+      </div>
+      <div class="field"><label for="kp-note">Nota</label><input id="kp-note" placeholder="Riferimento del bonifico, numero di fattura…" autocomplete="off" maxlength="200"></div>
+      <div class="err" id="kp-err" hidden></div>
+      <div class="sheet-foot"><button class="btn" type="button" data-close>Annulla</button><button class="btn primary" type="submit">Segna come pagato</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-fees">
+  <form class="sheet-form" novalidate>
+    <div class="sheet-head"><h3>Compensi dei modelli</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body">
+      <p class="hint" id="fe-job"></p>
+      <div class="payrows" id="fe-rows"></div>
+      <p class="hint">Quanto l'agenzia paga a ciascuno per tutto il lavoro. Vuoto: da decidere.</p>
+      <div class="field"><label for="fe-paynote">Note sui pagamenti</label><textarea id="fe-paynote" rows="2" placeholder="Es.: il compenso di Giulia va alla sua agenzia; il cliente paga i modelli direttamente"></textarea></div>
+      <div class="err" id="fe-err" hidden></div>
+      <div class="sheet-foot"><button class="btn" type="button" data-close>Annulla</button><button class="btn primary" type="submit">Salva compensi</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-reject">
+  <form class="sheet-form" novalidate>
+    <div class="sheet-head"><h3 id="rj-title">Rifiuta ore</h3><button class="x" type="button" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body">
+      <p class="hint" id="rj-what"></p>
+      <div class="field"><label for="rj-note">Nota per la persona</label><textarea id="rj-note" rows="3" maxlength="300" placeholder="Sul foglio di convocazione la fine era alle 14:00, non alle 16:00"></textarea><span class="hint">La vedrà accanto alla voce. Se la corregge, torna qui per l'approvazione.</span></div>
+      <div class="err" id="rj-err" hidden></div>
+      <div class="sheet-foot">
+        <button class="btn" type="button" data-close>Annulla</button>
+        <button class="btn primary" type="submit" id="rj-btn">Rifiuta</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="print-root" id="print-root" aria-hidden="true"></div>
+</body>
+</html>
