@@ -65,6 +65,11 @@ const WORDS = {
   "Art Direction +": ["Art Direction +", "Direction artistique +", "Art Direction +"],
   "Brand Design": ["Brand Design", "Identité de marque", "Markendesign"],
   "P. IVA": ["VAT no.", "N° de TVA", "USt-IdNr."],
+  "Privacy": ["Privacy", "Confidentialité", "Datenschutz"],
+  "Come usiamo i tuoi dati": ["How we use your data", "Comment nous utilisons vos données", "So nutzen wir Ihre Daten"],
+  "Informativa privacy, GD Agency": ["Privacy policy, GD Agency", "Politique de confidentialité, GD Agency", "Datenschutzerklärung, GD Agency"],
+  "Quali dati raccoglie GD Agency, perché, e come farli correggere o cancellare.": ["What data GD Agency collects, why, and how to have it corrected or deleted.", "Les données que GD Agency recueille, pourquoi, et comment les faire corriger ou supprimer.", "Welche Daten GD Agency erhebt, wozu, und wie man sie berichtigen oder löschen lässt."],
+  "P. IVA 15489821007": ["VAT no. 15489821007", "N° de TVA 15489821007", "USt-IdNr. 15489821007"],
   "Torna su": ["Back to top", "Haut de page", "Nach oben"],
 
   // Project pages

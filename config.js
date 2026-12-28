@@ -1,6 +1,7 @@
 /* GD Agency's contact details: fill in the quotes and save.
    ""    = the site shows "in arrivo" (coming soon)
    null  = the line is left out */
+// Also change these in privacy.html, which repeats the email, phone and P. IVA.
 const GD = {
   email: "eventi@gdagency.it",
   phone: "+39 320 400 7610",
