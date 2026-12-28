@@ -3746,7 +3746,7 @@ ${docCss()}
       <div class="pf-line">${pfPill(pf.state, !!pf.live)}${pf.live && pf.url ? `<a href="${esc(pf.url)}" target="_blank" rel="noopener">Vedi sul sito</a>` : ""}</div>
       <p>${pfText(pf.state, !!pf.live, pf.note)}</p>
       ${pf.note && !waiting ? `<blockquote class="pf-note">${esc(pf.note)}</blockquote>` : ""}
-      ${can && !pf.consent ? `<label class="check"><input type="checkbox" id="pf-ok" ${agreed ? "checked" : ""}><span>Ho almeno 18 anni e accetto che le foto e i dati che carico qui siano pubblicati sul sito dell'agenzia dopo l'approvazione dell'ufficio. Posso toglierli quando voglio.</span></label>` : ""}
+      ${can && !pf.consent ? `<label class="check"><input type="checkbox" id="pf-ok" ${agreed ? "checked" : ""}><span>Ho almeno 18 anni e accetto che le foto e i dati che carico qui siano pubblicati sul sito dell'agenzia dopo l'approvazione dell'ufficio. Posso toglierli quando voglio.${pf.privacy ? ` <a href="${esc(pf.privacy)}" target="_blank" rel="noopener">Leggi l'informativa privacy</a>` : ""}</span></label>` : ""}
       <div class="err" id="pf-send-err" role="alert" hidden></div>
       ${can || pf.live || waiting ? `<div class="sheet-foot">
         ${pf.live || waiting ? `<button class="btn danger left" type="button" data-act="pf-offline">${pf.live ? "Togli dal sito" : "Annulla l'invio"}</button>` : ""}

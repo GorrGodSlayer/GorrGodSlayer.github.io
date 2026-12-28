@@ -55,11 +55,11 @@ for (const [dir, up, title] of [["", "", "Lumia, demo"], ["admin/", "../", "Lumi
 // ---------- The website, with the demo's models ----------
 const up = "../../";
 const lift = (html) => html
-  .replace(/\b(href|src|poster)="(?!https?:|mailto:|tel:|data:|#|index\.html|talent\.html|main\.js|faces\.js)([^"]+)"/g, `$1="${up}$2"`)
+  .replace(/\b(href|src|poster)="(?!https?:|mailto:|tel:|data:|#|index\.html|talent\.html|privacy\.html|main\.js|faces\.js)([^"]+)"/g, `$1="${up}$2"`)
   .replace(/\bsrcset="([^"]+)"/g, (_, s) => `srcset="${s.split(",").map((x) => up + x.trim()).join(", ")}"`)
   .replace("<title>", `${HIDE}\n<title>`)
   .replace(/<script src="[^"]*config\.js"><\/script>/, (s) => `${s}\n<script src="../server.js"></script>`);
-for (const f of ["index.html", "talent.html"]) write("sito/" + f, lift(read(web, f)));
+for (const f of ["index.html", "talent.html", "privacy.html"]) write("sito/" + f, lift(read(web, f)));
 write("sito/main.js", swap(read(web, "main.js"), "`media/${n}", "`" + up + "media/${n}"));
 write("sito/faces.js", swap(read(web, "faces.js"), "`${GD.lumia}/api/public/photos/${p.id}`", 'DEMO.photo(p.id + ".jpg")'));
 console.log("demo/ built from", lumia);
