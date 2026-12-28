@@ -11,7 +11,7 @@ const PHOTO_DIR = "", DATA_DIR = "";
 const say = (text, code = 400) => Object.assign(new Error(text), { say: text, code });
 
 // ---------- Where it is kept: this browser's own database ----------
-const NAME = "gd-demo";
+const NAME = "gd-demo" + PATH.replace(/\/$/, ""); // one for each address the demo is published at
 let opening;
 const open = () => opening ||= new Promise((ok, no) => {
   const r = indexedDB.open(NAME, 1);
