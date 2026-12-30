@@ -142,6 +142,7 @@ const WORDS = {
   // Talent pages
   "I talent di GD Agency, Milano: foto, misure e disponibilità.": ["GD Agency’s talent in Milan: photos, measurements and availability.", "Les talents de GD Agency, à Milan\u00a0: photos, mensurations et disponibilités.", "Die Talents von GD Agency, Mailand: Fotos, Maße und Verfügbarkeit."],
   "Area talent": ["Talent login", "Espace talents", "Talent-Login"],
+  "Area ufficio": ["Office login", "Espace agence", "Büro-Login"],
   "I nostri talent": ["Our Talent", "Nos talents", "Unsere Talents"],
   "Tutti i talent": ["All talent", "Tous les talents", "Alle Talents"],
   "Chiedi la disponibilità": ["Check availability", "Demander ses disponibilités", "Verfügbarkeit anfragen"],
