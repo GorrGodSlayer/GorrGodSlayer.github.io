@@ -14,7 +14,6 @@ const spy = new IntersectionObserver(es => {
   }
 }, { rootMargin: '-45% 0px -50%' });
 for (const id of ['home', 'about', 'services', 'models', 'work', 'contact', 'location']) spy.observe($(`#${id}`));
-for (const a of $$('#menu a')) a.addEventListener('click', () => $('#menu').hidePopover());
 
 /* Silent clips run only while visible, and not at all with reduced motion */
 if (calm) $('.blob').pauseAnimations();
@@ -92,41 +91,107 @@ const todo = () => Object.assign(document.createElement('span'), { className: 't
 const rows = [
   ['Email', GD.email, v => `mailto:${v}`],
   ['Telefono', GD.phone, v => `tel:${v.replace(/[^+\d]/g, '')}`],
+  ['WhatsApp', GD.whatsapp ?? null, () => chat, 'Manda un messaggio'],
   ['Instagram', GD.instagram, v => `https://www.instagram.com/${encodeURIComponent(v.replace(/^@/, ''))}/`]
 ];
-for (const [name, val, href] of rows) {
+for (const [name, val, href, words] of rows) {
   if (val === null) continue;
   const div = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
   dt.textContent = name;
-  dd.append(val ? Object.assign(document.createElement('a'), { href: href(val), textContent: val }) : todo());
+  dd.append(val ? Object.assign(document.createElement('a'), { href: href(val), textContent: words ?? val }) : todo());
   div.append(dt, dd);
   $('#details').append(div);
 }
 if (GD.vat !== null) $('#vat').append('P. IVA ', GD.vat || todo());
 $('#year').textContent = new Date().getFullYear();
 
-/* Models log in on Lumia (config.js): the link shows once Lumia has portfolios.
-   As soon as one is approved there, the models get their own section and "Talent" leads to it */
+/* As soon as a portfolio is approved in Lumia, the models get their own section here too */
 const HOME_FACES = 8;   // more than these: the rest is on talent.html
 if (GD.lumia) {
   fetch(`${GD.lumia}/api/public/talent`).then(r => r.ok ? r.json() : null).then(d => {
     if (!d?.talent) return;
-    for (const a of $$('.for-models')) { a.href = `${GD.lumia}/#portfolio`; a.hidden = false; }
     if (!d.talent.length) return;
     const models = $('#models');
     $('.faces', models).append(...faces(d.talent.slice(0, HOME_FACES)));
     $('.more', models).hidden = d.talent.length <= HOME_FACES;
     models.hidden = false;
     const card = $('#talent');   // #talent is the card until there are models, then their section
-    card.removeAttribute('id'); card.href = '#talent'; models.id = 'talent';
+    card.removeAttribute('id'); models.id = 'talent';
     if (location.hash === '#talent') models.scrollIntoView({ behavior: 'instant' });
   }).catch(() => {});   // Lumia can't be reached: the page stays as it is
 }
 
-/* The Talent card preselects its box in the form */
-for (const a of $$('[data-pick]')) a.addEventListener('click', () => { $(`.pick input[value="${a.dataset.pick}"]`).checked = true; });
+/* Programmes the office has put on this page: under the opening photo, silent until someone turns the
+   sound on, one after the other when there are several. They start and stop by themselves */
+{
+const air = $('#onair');
+let was = '[]';
+const put = (list, n) => {
+  const v = list[n], many = list.length > 1;
+  const names = list.map((x, i) => {
+    const b = many ? typed(x.title, 'button', { type: 'button' }) : typed(x.title, 'b');
+    if (many) { if (i === n) b.setAttribute('aria-current', 'true'); b.addEventListener('click', () => put(list, i)); }
+    return b;
+  });
+  air.replaceChildren(screen(v, 'quiet', many && (() => put(list, (n + 1) % list.length))), h('p', {}, h('span', { className: 'onair' }, 'In onda ora'), names));
+  translate(air);
+};
+const look = s => {
+  const list = s.home ?? [], key = JSON.stringify(list);
+  if (key === was) return;
+  was = key;
+  $('.now')?.remove();
+  air.hidden = !list.length;
+  if (!list.length) return air.replaceChildren();
+  put(list, 0);
+  const a = h('a', { className: 'now', href: '#onair' }, h('span', {}, 'In onda ora'), typed(list[0].title));
+  $('#home').append(a); translate(a);
+};
+site.then(s => { look(s); setInterval(() => { if (!document.hidden) lumia('site').then(look).catch(() => {}); }, 6e4); }).catch(() => {});
+}
 
-/* The form writes an email in the visitor's own mail app; the site sends and stores nothing */
+/* Pictures the office has changed (Lumia, Foto). They are remembered, so the next visit starts with them.
+   One that doesn't load leaves the original where it is */
+{
+const SPOTS = {
+  ...Object.fromEntries([1, 2, 3, 4, 5].map(n => [`about${n}`, `.scatter img:nth-child(${n})`])),
+  shop: '.svc.shop > :first-child', talent: '.svc.talent > :first-child', video: '.svc.video > :first-child', team: '.svc.process > :first-child',
+  ...Object.fromEntries([1, 2, 3].map(n => [`blob${n}`, `.blob image:nth-of-type(${n})`]))
+};
+const first = new Map(), ready = async p => { const i = new Image(); i.src = asset(p); await i.decode(); return asset(p); };
+const dress = images => {
+  const hero = $('#home');
+  if (images.hero && images['hero-heat']) Promise.all([ready(images.hero), ready(images['hero-heat'])]).then(([photo, heat]) => {
+    hero.style.setProperty('--photo', `url(${photo})`); hero.style.setProperty('--heat', `url(${heat})`);
+    hero.classList.add('own'); $('.photo').setAttribute('role', 'presentation');
+  }).catch(() => {});
+  else hero.classList.remove('own');
+  for (const [spot, where] of Object.entries(SPOTS)) {
+    const p = images[spot], card = $(where).closest('.svc');
+    if (!p) { if (first.has(spot)) { $(where).replaceWith(first.get(spot)); card?.classList.remove('own'); } continue; }
+    ready(p).then(src => {
+      const old = $(where);
+      if (!first.has(spot)) first.set(spot, old);
+      let el;
+      if (spot.startsWith('blob')) { // covers the moving shape from edge to edge
+        el = old.cloneNode();
+        for (const [k, v] of Object.entries({ href: src, x: -30, y: -30, width: 460, height: 460, preserveAspectRatio: 'xMidYMid slice' })) el.setAttribute(k, v);
+      } else el = h('img', { src, width: p.w, height: p.h, alt: '' });
+      old.replaceWith(el); card?.classList.add('own');
+    }).catch(() => {});
+  }
+};
+let last = '{}';
+try { last = localStorage.getItem('gd-images') || last; if (last !== '{}') dress(JSON.parse(last)); } catch { last = '{}'; }
+site.then(({ images = {} }) => {
+  const now = JSON.stringify(images);
+  if (now === last) return;
+  dress(images);
+  try { if (now === '{}') localStorage.removeItem('gd-images'); else localStorage.setItem('gd-images', now); } catch {}
+}).catch(() => {});
+}
+
+/* The form goes to the office in Lumia. If Lumia can't be reached, the visitor's own mail app opens instead */
 const compose = d => {
   const colon = root.lang === 'fr' ? '\u00a0: ' : ': ';
   const what = d.getAll('service').map(say).join(', ');
@@ -136,12 +201,21 @@ const compose = d => {
   const subject = say('Nuovo progetto') + (what && colon + what);
   return `mailto:${GD.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 };
-$('#brief').addEventListener('submit', e => {
+$('#brief').addEventListener('submit', async e => {
   e.preventDefault();
-  const tell = (...words) => { $('#status').replaceChildren(...words); translate($('#status')); };
-  if (!GD.email) { tell('Manca l’indirizzo email di GD Agency: inseriscilo in config.js.'); return; }
-  location.href = compose(new FormData(e.target));
-  tell('Se l’app di posta non si è aperta, scrivici a', ` ${GD.email}.`);
+  const form = e.target, d = new FormData(form), btn = $('.btn', form);
+  const tell = (text, more = '') => { $('#status').replaceChildren(h('span', {}, text), typed(more)); translate($('#status')); };
+  btn.disabled = true; tell('Un attimo…');
+  try {
+    if (!GD.lumia) throw new Error('no Lumia');
+    await lumia('message', { name: d.get('name'), email: d.get('email'), text: d.get('message'), services: d.getAll('service'), when: d.get('when'), where: d.get('where'), website: d.get('website'), lang: root.lang });
+    tell('Messaggio inviato. Ti rispondiamo a', ` ${d.get('email')}`);
+    form.reset();
+  } catch (err) {
+    if (err.say) tell(why(err, 'Non è partito. Controlla i dati e riprova.'));
+    else { location.href = compose(d); tell('Il modulo non risponde, quindi si apre la tua app di posta. Se non si apre, scrivici a', ` ${GD.email}`); }
+  }
+  btn.disabled = false;
 });
 
 startLangs();

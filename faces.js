@@ -4,7 +4,7 @@
 /* Build an element: h('p', { className: 'x' }, 'text', another) */
 const h = (tag, props = {}, ...kids) => {
   const el = Object.assign(document.createElement(tag), props);
-  el.append(...kids.flat().filter(k => k));
+  el.append(...kids.flat(2).filter(k => k));
   return el;
 };
 /* What people wrote themselves: shown as it is, never translated */

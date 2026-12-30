@@ -5,6 +5,7 @@
 const GD = {
   email: "eventi@gdagency.it",
   phone: "+39 320 400 7610",
+  whatsapp: "+39 320 400 7610",  // the number people reach on WhatsApp; null = no WhatsApp link
   instagram: "gdagencymilano",   // username only, without @
   vat: "15489821007",         // Partita IVA: Italian business sites must show it
 
