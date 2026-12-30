@@ -3,87 +3,75 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="lang.js"></script>
-<title>Lavora con noi, GD Agency</title>
-<meta name="description" content="Modelle, modelli, hostess, steward e artisti: candidati a GD Agency, Milano.">
-<meta name="theme-color" content="#0a0a0a">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Instrument+Serif:ital@1&display=swap">
+<title>Lavora con noi — GD Agency</title>
+<meta name="description" content="Lavora con GD Agency come modella, hostess o artista: invia la tua candidatura.">
+<link rel="icon" href="img/icona.svg">
+<link rel="preload" href="fonts/Archivo-normal-500-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/InstrumentSans-normal-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="pages.css">
+<script src="lingue.js"></script>
 </head>
-<body class="page">
-<header class="bar">
-  <a class="brand" href="index.html" aria-label="GD Agency, inizio pagina"><img src="logo.svg" width="1161" height="203" alt=""></a>
-  <nav class="links" aria-label="Principale"><a href="index.html#work">Lavori</a><a href="servizi.html">Servizi</a><a href="talent.html">Talent</a><a href="preventivo.html">Preventivo</a><a class="for-models" href="https://lumia.rogatski.com/#portfolio" hidden>Area talent</a><a href="index.html#contact">Contatti</a></nav>
-  <div class="langs" role="group" aria-label="Lingua"><button type="button" data-lang="it" lang="it" aria-label="IT, Italiano">IT</button><button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="FR, Français">FR</button><button type="button" data-lang="de" lang="de" aria-label="DE, Deutsch">DE</button></div>
+<body>
+
+<header>
+  <a href="index.html"><img class="logo" data-img="logo" src="img/logo.svg" width="146" height="26" alt="GD Agency"></a>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav">
+    <a data-casa href="index.html">Home</a>
+    <a href="service.html">Service</a>
+    <a href="talent.html">Talent</a>
+    <a href="content.html">Content</a>
+    <a href="location.html">Location</a>
+    <a href="catering.html">Catering</a>
+    <a href="comunicati.html">Stampa</a>
+    <a href="contatti.html">Contatti</a>
+    <a href="candidatura.html" class="on" aria-current="page">Lavora con noi</a>
+    <a href="area.html">Area riservata</a>
+    <span class="azioni">
+      <a class="btn" href="preventivo.html">Preventivo</a>
+    </span>
+  </nav>
+  <span class="azioni">
+    <a class="btn" href="preventivo.html">Preventivo</a>
+  </span>
 </header>
 
-<main id="apply-page">
-<h1>Lavora con noi</h1>
-<p class="sub">Cerchiamo modelle, modelli, hostess, steward e artisti. Raccontaci chi sei.</p>
-<noscript><p class="sub">Per candidarti serve JavaScript.</p></noscript>
-<form id="apply" class="apply" hidden>
-  <div class="done"><progress max="100" value="0" aria-label="Modulo completato"></progress><p><span translate="no">0%</span> <span>completato</span></p></div>
-  <section><h2>Tu</h2><div class="fields">
-    <label class="f">Nome<input name="first" autocomplete="given-name" maxlength="40" required></label>
-    <label class="f">Cognome<input name="last" autocomplete="family-name" maxlength="40" required></label>
-    <label class="f">Mi candido come<select name="role" required><option value=""></option><option value="Modella">Modella</option><option value="Modello">Modello</option><option value="Hostess">Hostess</option><option value="Steward">Steward</option><option value="Artista">Artista</option></select></label>
-    <label class="f">Data di nascita<input name="birth" type="date" autocomplete="bday" min="1920-01-01" required></label>
-    <label class="f">Città<input name="city" autocomplete="address-level2" maxlength="60" required></label>
-    <label class="f">Nazionalità<input name="nationality" maxlength="60"></label>
-    <label class="f">Telefono<input name="phone" type="tel" autocomplete="tel" maxlength="40" required></label>
-    <label class="f">Instagram<input name="instagram" maxlength="80" autocapitalize="none" spellcheck="false"></label>
-    <label class="f">Lingue che parli<input name="languages" maxlength="120" required></label>
-  </div></section>
-  <section><h2>Misure</h2><div class="fields four">
-    <label class="f">Altezza, cm<input name="height" inputmode="decimal" type="number" step="0.5" min="120" max="220" required></label>
-    <label class="f">Petto, cm<input name="bust" inputmode="decimal" type="number" step="0.5" min="50" max="160"></label>
-    <label class="f">Vita, cm<input name="waist" inputmode="decimal" type="number" step="0.5" min="40" max="160"></label>
-    <label class="f">Fianchi, cm<input name="hips" inputmode="decimal" type="number" step="0.5" min="50" max="170"></label>
-    <label class="f">Scarpe, numero EU<input name="shoes" inputmode="decimal" type="number" step="0.5" min="30" max="52" required></label>
-    <label class="f">Taglia<input name="size" maxlength="12"></label>
-    <label class="f">Taglia pantaloni<input name="trousers" maxlength="12"></label>
-    <label class="f">Capelli<select name="hair" ><option value=""></option><option value="Biondi">Biondi</option><option value="Castani">Castani</option><option value="Neri">Neri</option><option value="Rossi">Rossi</option><option value="Grigi">Grigi</option><option value="Rasati">Rasati</option><option value="Altro colore">Altro colore</option></select></label>
-    <label class="f">Occhi<select name="eyes" ><option value=""></option><option value="Azzurri">Azzurri</option><option value="Verdi">Verdi</option><option value="Nocciola">Nocciola</option><option value="Marroni">Marroni</option><option value="Neri">Neri</option><option value="Grigi">Grigi</option></select></label>
-  </div></section>
-  <section><h2>Esperienza</h2><div class="fields">
-    <label class="f">Hai l’auto?<select name="car" ><option value=""></option><option value="Sì">Sì</option><option value="No">No</option></select></label>
-    <label class="f">Puoi viaggiare?<select name="travel" ><option value=""></option><option value="Sì">Sì</option><option value="No">No</option></select></label>
-    <label class="f wide">Lavori che hai già fatto<textarea name="experience" rows="3" maxlength="2000"></textarea></label>
-    <label class="f wide">Cosa sai fare: danza, sport, musica<textarea name="skills" rows="2" maxlength="1000"></textarea></label>
-  </div></section>
-  <section><h2>Foto</h2><div>
-    <p class="hint">Recenti, con luce naturale e senza filtri. Le vede solo l’ufficio, non vanno sul sito. Puoi anche trascinarle qui.</p>
-    <div class="shots">
-      <label class="shot"><input type="file" accept="image/*" name="face" data-need><span><b>Primo piano</b>Viso scoperto, sguardo in camera</span></label>
-      <label class="shot"><input type="file" accept="image/*" name="half" data-need><span><b>Mezzo busto</b>Dalla vita in su</span></label>
-      <label class="shot"><input type="file" accept="image/*" name="full" data-need><span><b>Figura intera</b>In piedi, dalla testa ai piedi</span></label>
-      <label class="shot"><input type="file" accept="image/*" name="swim"><span><b>In costume</b>Facoltativa</span></label>
-    </div>
-    <p class="hint count" aria-live="polite"><span>Foto caricate:</span> <span translate="no">0/4</span></p>
-  </div></section>
-  <section><h2>Accesso</h2><div>
-    <p class="hint">Se ti accettiamo, con questi dati entri nell’Area talent: vedi i tuoi lavori e prepari il portfolio per il sito.</p>
-    <div class="fields">
-      <label class="f">Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
-      <label class="f">Password, almeno 8 caratteri<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="200" required></label>
-    </div>
-    <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-    <label class="agree"><input type="checkbox" name="agree" required><span>Ho almeno 18 anni e ho letto <a href="privacy.html" target="_blank">come usate i miei dati</a></span></label>
-    <div class="send"><button class="btn" type="submit">Invia la candidatura</button><p id="status" role="status"></p></div>
-  </div></section>
-</form>
+<main>
+<section class="testata">
+  <div><h1>Lavora con noi</h1><p class="lead">Compila il modulo e invia la candidatura. Dopo la firma del contratto l’agenzia la accetta e si apre la tua area riservata. Solo maggiorenni.</p></div>
+  <figure><img data-img="cover-lavora" src="img/cover-lavora.webp" alt=""><figcaption data-foto>Immagine creata con l’IA</figcaption></figure>
+</section>
+<section class="iscrizione">
+  <form id="modulo" class="form" novalidate>
+    <fieldset><legend>Dati personali</legend><div class="campi" data-campi="nome cognome ruolo data_nascita citta nazionalita telefono"></div></fieldset>
+    <fieldset><legend>Misure e aspetto</legend><div class="campi" data-campi="altezza scarpe seno vita fianchi taglia_pantaloni taglia_maglia occhi capelli"></div></fieldset>
+    <fieldset><legend>Profilo</legend><div class="campi" data-campi="instagram automunita trasferte lingue esperienze talenti"></div></fieldset>
+    <fieldset><legend>Il tuo accesso</legend><div class="campi">
+      <label>E-mail *<input type="email" name="email" required autocomplete="email"></label>
+      <label>Password * (almeno 10 caratteri)<input type="password" name="password" required minlength="10" autocomplete="new-password"></label></div></fieldset>
+    <fieldset><legend>Le tue foto <span id="conta">0 di 4</span></legend>
+      <p class="nota">Trascina o scegli una foto per riquadro. JPG, PNG o WebP, massimo 8 MB.</p><div id="foto"></div></fieldset>
+    <label hidden>Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="check"><input type="checkbox" name="privacy" required> <span>Confermo di aver preso visione dell’<a class="link" href="privacy.html" target="_blank">informativa sulla privacy</a></span></label>
+    <button class="btn">Invia candidatura</button>
+    <p class="msg" role="status"></p>
+  </form>
+</section>
 </main>
 
-<footer class="foot"><a href="index.html">GD Agency</a><a href="servizi.html">Servizi</a><a href="talent.html">Talent</a><a href="preventivo.html">Preventivo</a><a href="candidatura.html">Lavora con noi</a><a class="has-press" href="stampa.html" hidden>Stampa</a><a class="has-tv" href="tv.html" hidden>Web TV</a><a class="has-chat" href="index.html#contact" target="_blank" rel="noopener" hidden>WhatsApp</a><a href="privacy.html">Privacy</a><a class="for-models" href="https://lumia.rogatski.com/#portfolio" hidden>Area talent</a><a href="https://lumia.rogatski.com/admin/web.html" rel="nofollow">Area ufficio</a></footer>
+<footer>
+  <div class="cols">
+    <p><strong>GD Agency</strong><br>Work in Events S.r.l.s.<br>P. IVA 15489821007</p>
+    <p>Via Gaetano Giardino 3<br>20123 Milano<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Gaetano+Giardino+3%2C+20123+Milano" target="_blank" rel="noopener">Mappa</a></p>
+    <p><a href="tel:+393204007610">+39 320 400 7610</a><br><a href="https://wa.me/393204007610" target="_blank" rel="noopener">WhatsApp</a><br><a href="mailto:eventi@gdagency.it">eventi@gdagency.it</a></p>
+    <p><a href="https://www.instagram.com/gdagencymilano/" target="_blank" rel="noopener">Instagram</a><br><a href="comunicati.html">Stampa</a><br><a href="privacy.html">Privacy</a></p>
+  </div>
+  <img data-img="wordmark" src="img/logo.svg" width="1161" height="203" alt="GD Agency">
+</footer>
 
-<script src="config.js"></script>
-<script src="i18n.js"></script>
-<script src="faces.js"></script>
-<script src="live.js"></script>
-<script src="candidatura.js"></script>
+<script src="script.js"></script>
+<script src="contenuti.js"></script>
+<script src="effetti.js"></script>
+<script type="module" src="candidatura.js"></script>
 </body>
 </html>

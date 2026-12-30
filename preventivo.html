@@ -3,53 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="lang.js"></script>
-<title>Preventivo, GD Agency</title>
-<meta name="description" content="Calcola quanto costa il tuo evento: scegli i servizi e vedi subito il totale.">
-<meta name="theme-color" content="#0a0a0a">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Instrument+Serif:ital@1&display=swap">
+<title>Preventivo veloce — GD Agency</title>
+<meta name="description" content="Scegli i servizi per il tuo evento e guarda subito la stima.">
+<link rel="icon" href="img/icona.svg">
+<link rel="preload" href="fonts/Archivo-normal-500-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/InstrumentSans-normal-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="pages.css">
+<script src="lingue.js"></script>
 </head>
-<body class="page">
-<header class="bar">
-  <a class="brand" href="index.html" aria-label="GD Agency, inizio pagina"><img src="logo.svg" width="1161" height="203" alt=""></a>
-  <nav class="links" aria-label="Principale"><a href="index.html#work">Lavori</a><a href="servizi.html">Servizi</a><a href="talent.html">Talent</a><a href="preventivo.html" aria-current="true">Preventivo</a><a class="for-models" href="https://lumia.rogatski.com/#portfolio" hidden>Area talent</a><a href="index.html#contact">Contatti</a></nav>
-  <div class="langs" role="group" aria-label="Lingua"><button type="button" data-lang="it" lang="it" aria-label="IT, Italiano">IT</button><button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="FR, Français">FR</button><button type="button" data-lang="de" lang="de" aria-label="DE, Deutsch">DE</button></div>
+<body>
+
+<header>
+  <a href="index.html"><img class="logo" data-img="logo" src="img/logo.svg" width="146" height="26" alt="GD Agency"></a>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav">
+    <a data-casa href="index.html">Home</a>
+    <a href="service.html">Service</a>
+    <a href="talent.html">Talent</a>
+    <a href="content.html">Content</a>
+    <a href="location.html">Location</a>
+    <a href="catering.html">Catering</a>
+    <a href="comunicati.html">Stampa</a>
+    <a href="contatti.html">Contatti</a>
+    <a href="candidatura.html">Lavora con noi</a>
+    <a href="area.html">Area riservata</a>
+    <span class="azioni">
+      <a class="btn" href="preventivo.html">Preventivo</a>
+    </span>
+  </nav>
+  <span class="azioni">
+    <a class="btn" href="preventivo.html">Preventivo</a>
+  </span>
 </header>
 
-<main id="quote-page">
-<h1>Preventivo</h1>
-<p class="sub">Scegli cosa ti serve. Il totale si aggiorna subito, poi ti prepariamo il foglio con i prezzi.</p>
-<noscript><p class="sub">Per calcolare il prezzo serve JavaScript.</p></noscript>
-<form id="quote" class="quote" hidden>
-  <div class="menu"></div>
-  <aside class="sum" aria-live="polite"></aside>
-  <section class="to-whom" id="who">
-    <h2>A chi lo mandiamo?</h2>
-    <div class="fields">
-      <label class="f">Nome e cognome, o azienda<input name="name" autocomplete="name" maxlength="120" required></label>
-      <label class="f">Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
-      <label class="f">Telefono<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
-      <label class="f">Data dell’evento<input name="day" type="date"></label>
-      <label class="f">Luogo<input name="place" maxlength="120" autocomplete="off"></label>
-      <label class="f wide">Note<textarea name="notes" rows="3" maxlength="1000"></textarea></label>
-    </div>
-    <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-    <div class="send"><button class="btn" type="submit">Crea il preventivo</button><p id="status" role="status">Senza impegno. Una copia arriva anche a noi, così possiamo risponderti.</p><a class="fine" href="privacy.html">Come usiamo i tuoi dati</a></div>
-  </section>
-</form>
+<main>
+<section class="testata sola"><div><h1>Preventivo veloce</h1><p class="lead">Scegli i servizi: la stima si aggiorna subito.</p></div></section>
+<section class="block schiera"><form id="preventivo" class="preventivo" novalidate>
+  <div id="voci"></div>
+  <aside class="riepilogo chiaro"><h3>La tua stima</h3><div id="stima" aria-live="polite"></div><p class="nota" id="nota"></p></aside>
+  <fieldset class="form"><legend>Invia la richiesta</legend>
+    <div class="campi"><label>Nome *<input name="nome" required maxlength="120" autocomplete="name"></label><label>E-mail *<input type="email" name="email" required autocomplete="email"></label><label>Telefono<input type="tel" name="telefono" maxlength="40" autocomplete="tel"></label><label>Data dell’evento<input type="date" name="data"></label><label>Luogo<input name="luogo" maxlength="120"></label><label class="largo">Note<textarea name="note" rows="3" maxlength="1000"></textarea></label></div>
+    <label hidden>Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="check"><input type="checkbox" name="privacy" required> <span>Confermo di aver preso visione dell’<a class="link" href="privacy.html" target="_blank">informativa sulla privacy</a></span></label>
+    <button class="btn">Invia richiesta</button>
+    <p class="msg" role="status"></p>
+  </fieldset>
+</form></section>
 </main>
 
-<footer class="foot"><a href="index.html">GD Agency</a><a href="servizi.html">Servizi</a><a href="talent.html">Talent</a><a href="preventivo.html">Preventivo</a><a href="candidatura.html">Lavora con noi</a><a class="has-press" href="stampa.html" hidden>Stampa</a><a class="has-tv" href="tv.html" hidden>Web TV</a><a class="has-chat" href="index.html#contact" target="_blank" rel="noopener" hidden>WhatsApp</a><a href="privacy.html">Privacy</a><a class="for-models" href="https://lumia.rogatski.com/#portfolio" hidden>Area talent</a><a href="https://lumia.rogatski.com/admin/web.html" rel="nofollow">Area ufficio</a></footer>
+<footer>
+  <div class="cols">
+    <p><strong>GD Agency</strong><br>Work in Events S.r.l.s.<br>P. IVA 15489821007</p>
+    <p>Via Gaetano Giardino 3<br>20123 Milano<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Gaetano+Giardino+3%2C+20123+Milano" target="_blank" rel="noopener">Mappa</a></p>
+    <p><a href="tel:+393204007610">+39 320 400 7610</a><br><a href="https://wa.me/393204007610" target="_blank" rel="noopener">WhatsApp</a><br><a href="mailto:eventi@gdagency.it">eventi@gdagency.it</a></p>
+    <p><a href="https://www.instagram.com/gdagencymilano/" target="_blank" rel="noopener">Instagram</a><br><a href="comunicati.html">Stampa</a><br><a href="privacy.html">Privacy</a></p>
+  </div>
+  <img data-img="wordmark" src="img/logo.svg" width="1161" height="203" alt="GD Agency">
+</footer>
 
-<script src="config.js"></script>
-<script src="i18n.js"></script>
-<script src="faces.js"></script>
-<script src="live.js"></script>
-<script src="preventivo.js"></script>
+<script src="script.js"></script>
+<script src="contenuti.js"></script>
+<script src="effetti.js"></script>
+<script type="module" src="preventivo.js"></script>
 </body>
 </html>
