@@ -6,10 +6,10 @@ const modulo = document.querySelector('#modulo');
 modulo.querySelectorAll('[data-campi]').forEach(d => disegnaCampi(d, {}, d.dataset.campi.split(' ')));
 const richieste = CATEGORIE.slice(0, 4);
 const conta = () => {
-  modulo.querySelector('#conta').textContent = `${[...modulo.querySelectorAll('.zona input')].filter(i => i.files.length).length} di ${richieste.length}`;
+  modulo.querySelector('#conta').textContent = `${[...modulo.querySelectorAll('.zona input')].filter(i => i.files.length).length} di ${[...modulo.querySelectorAll('.zona input')].filter(i => i.required || i.files.length).length}`;
 };
 modulo.querySelector('#foto').append(...richieste.map(c => {
-  const input = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', required: true, name: c });
+  const input = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', required: c !== 'Bikini', name: c });
   const anteprima = el('img', { alt: '', hidden: true });
   const zona = el('label', { className: 'zona' }, el('strong', { textContent: c + ' *' }), anteprima, el('span', { textContent: 'Trascina qui o sfoglia' }), input);
   input.addEventListener('change', () => {
@@ -32,6 +32,16 @@ modulo.querySelector('#foto').append(...richieste.map(c => {
   });
   return zona;
 }));
+// La foto in costume serve solo a chi si candida come modella o modello; per gli altri è facoltativa.
+const costume = modulo.elements.Bikini, ruolo = modulo.elements.ruolo;
+const perChi = () => {
+  costume.required = ['Modella', 'Modello'].includes(ruolo.value);
+  costume.closest('.zona').querySelector('strong').textContent = costume.required ? 'Bikini *' : 'Bikini (facoltativa)';
+  conta();
+};
+ruolo.addEventListener('change', perChi);
+modulo.addEventListener('reset', () => setTimeout(perChi));
+perChi();
 modulo.addEventListener('reset', () => setTimeout(() => modulo.querySelectorAll('.zona input').forEach(i => i.dispatchEvent(new Event('change')))));
 
 // Le foto si ricodificano per togliere posizione GPS e altri dati del telefono.
@@ -49,7 +59,7 @@ modulo.addEventListener('submit', async e => {
   const bottone = modulo.querySelector('button.btn');
   const dati = Object.fromEntries([...new FormData(modulo)].filter(([, v]) => typeof v === 'string'));
   dati.privacy = modulo.privacy.checked;
-  const file = richieste.map(c => [c, modulo.elements[c].files[0]]);
+  const file = richieste.map(c => [c, modulo.elements[c].files[0]]).filter(([, f]) => f);
   if (file.some(([, f]) => f.size > 8 * 1024 * 1024)) return messaggio('Ogni foto deve stare sotto gli 8 MB.', true);
   bottone.disabled = true;
   let permesso, utente;

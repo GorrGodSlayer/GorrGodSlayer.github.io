@@ -23,6 +23,7 @@ const PAROLE = {
   "Il tuo nome utente è": ["Your username is", "Votre identifiant est", "Ihr Benutzername ist"],
   "Controlla la data di nascita.": ["Please check your date of birth.", "Vérifiez votre date de naissance.", "Bitte prüfen Sie Ihr Geburtsdatum."],
   "In questo momento le candidature sono chiuse.": ["We’re not taking applications at the moment.", "Les candidatures sont fermées pour le moment.", "Zurzeit nehmen wir keine Bewerbungen an."],
+  "Bikini (facoltativa)": ["Bikini (optional)", "Bikini (facultatif)", "Bikini (freiwillig)"],
   // Menu e piè di pagina
   "Menu": ["Menu", "Menu", "Menü"],
   "Home": ["Home", "Accueil", "Start"],
