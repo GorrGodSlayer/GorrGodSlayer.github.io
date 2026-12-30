@@ -1,6 +1,6 @@
 // Diretta in primo piano e catalogo on demand.
-import { api, el, messaggio } from './comune.js';
-import { sorgente } from './video.mjs';
+import { api, el, messaggio } from './comune.js?v=b0b8a1fb';
+import { sorgente } from './video.mjs?v=b0b8a1fb';
 
 const palco = document.querySelector('#diretta');
 const righe = document.querySelector('#righe');
@@ -11,7 +11,10 @@ function lettore(s) {
     return el('iframe', { src, allow: 'autoplay; fullscreen; picture-in-picture', allowFullscreen: true, referrerPolicy: 'strict-origin-when-cross-origin', title: 'Video' });
   }
   const v = el('video', { src: s.src, controls: true, autoplay: true, playsInline: true });
-  v.addEventListener('error', () => messaggio('Il video non è riproducibile in questo browser o non è disponibile.', true));
+  v.addEventListener('error', () => {
+    document.querySelector('.catalogo').hidden = false; // il messaggio sta lì, anche quando non ci sono video
+    messaggio('Il video non è riproducibile in questo browser o non è disponibile.', true);
+  });
   return v;
 }
 const avviso = s => s.tipo === 'embed' ? `Il video è di ${s.nome}: avviandolo, ${s.nome} può usare cookie propri.` : '';

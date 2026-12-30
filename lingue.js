@@ -40,7 +40,7 @@
 
   async function usa(lingua) {
     if (lingua !== 'it' && !dizionario) {
-      try { dizionario = await import('./parole.mjs'); } catch { lingua = 'it'; }
+      try { dizionario = await import('./parole.mjs?v=b0b8a1fb'); } catch { lingua = 'it'; }
     }
     traduci = lingua === 'it' ? t => t : dizionario.traduttore(lingua);
     html.lang = lingua;
@@ -66,7 +66,7 @@
   if (inizio !== 'it') {
     html.classList.add('traduzione');
     setTimeout(() => html.classList.remove('traduzione'), 2500);
-    import('./parole.mjs').catch(() => {});
+    import('./parole.mjs?v=b0b8a1fb').catch(() => {});
   }
   document.addEventListener('DOMContentLoaded', async () => {
     const scelta = Object.assign(document.createElement('select'), { className: 'lingua', ariaLabel: 'Lingua / Language', translate: false });

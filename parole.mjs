@@ -45,28 +45,37 @@ const PAROLE = {
 
   // Home
   "Guarda il video": ["Watch the video", "Voir la vidéo", "Video ansehen"],
-  "GD Agency, Milano: audio e luci, hostess e modelle, foto e video, location e catering per eventi.": ["GD Agency, Milan: sound and lighting, hostesses and models, photos and video, venue and catering for events.", "GD Agency, à Milan~: son et lumière, hôtesses et mannequins, photo et vidéo, lieu et traiteur pour vos événements.", "GD Agency, Mailand: Ton und Licht, Hostessen und Models, Foto und Video, Location und Catering für Events."],
-  "Organizziamo eventi a Milano: audio e luci, hostess e modelle, foto e video, sala e catering.": ["We organise events in Milan: sound and lighting, hostesses and models, photos and video, venue and catering.", "Nous organisons des événements à Milan~: son et lumière, hôtesses et mannequins, photo et vidéo, salle et traiteur.", "Wir organisieren Events in Mailand: Ton und Licht, Hostessen und Models, Foto und Video, Location und Catering."],
+  "GD Agency: audio e luci, hostess e modelle, foto e video, location e catering per eventi in Italia e in Europa.": ["GD Agency: sound and lighting, hostesses and models, photos and video, venue and catering for events in Italy and across Europe.", "GD Agency~: son et lumière, hôtesses et mannequins, photo et vidéo, lieu et traiteur pour vos événements en Italie et en Europe.", "GD Agency: Ton und Licht, Hostessen und Models, Foto und Video, Location und Catering für Events in Italien und Europa."],
+  "Organizziamo eventi in tutta Italia e in Europa: audio e luci, hostess e modelle, foto e video, sala e catering.": ["We organise events across Italy and Europe: sound and lighting, hostesses and models, photos and video, venue and catering.", "Nous organisons des événements partout en Italie et en Europe~: son et lumière, hôtesses et mannequins, photo et vidéo, salle et traiteur.", "Wir organisieren Events in ganz Italien und Europa: Ton und Licht, Hostessen und Models, Foto und Video, Location und Catering."],
   "Tananai dal vivo. Foto GD Agency": ["Tananai live. Photo: GD Agency", "Tananai en concert. Photo~: GD Agency", "Tananai live. Foto: GD Agency"],
   "Cosa facciamo": ["What we do", "Ce que nous faisons", "Was wir machen"],
   "Audio, video, luci, palchi ed effetti. Montiamo e smontiamo noi.": ["Sound, video, lighting, stages and effects. We set it all up and take it down.", "Son, vidéo, lumière, scènes et effets. Nous montons et démontons tout.", "Ton, Video, Licht, Bühnen und Effekte. Auf- und Abbau übernehmen wir."],
   "Modelle, hostess, dj, ballerini e presentatori.": ["Models, hostesses, DJs, dancers and presenters.", "Mannequins, hôtesses, DJ, danseurs et présentateurs.", "Models, Hostessen, DJs, Tänzer und Moderatoren."],
   "Foto, video e social, per eventi e per aziende.": ["Photos, video and social media, for events and for companies.", "Photo, vidéo et réseaux sociaux, pour les événements et les entreprises.", "Foto, Video und Social Media, für Events und Unternehmen."],
-  "Lo spazio Ecosistema, vicino al Duomo.": ["The Ecosistema space, near the Duomo.", "L’espace Ecosistema, près du Duomo.", "Der Raum Ecosistema, in der Nähe des Doms."],
+  "Lo spazio Ecosistema, vicino al Duomo di Milano.": ["The Ecosistema space, near Milan’s Duomo.", "L’espace Ecosistema, près du Duomo de Milan.", "Der Raum Ecosistema, in der Nähe des Mailänder Doms."],
   "Per matrimoni, feste e cene a casa tua.": ["For weddings, parties and dinners at your home.", "Pour les mariages, les fêtes et les dîners chez vous.", "Für Hochzeiten, Feiern und Dinner bei Ihnen zu Hause."],
   "I nostri lavori": ["Our work", "Nos réalisations", "Unsere Arbeiten"],
   "Street style": ["Street style", "Street style", "Street Style"],
   "Foto live": ["Concert photography", "Photo de concert", "Konzertfotografie"],
   "Foto per hotel": ["Hotel photography", "Photo hôtelière", "Hotelfotografie"],
   "Still life": ["Product photography", "Photo produit", "Produktfotografie"],
-  "Foto, misure e video di chi lavora con noi.": ["Photos, measurements and videos of the people who work with us.", "Photos, mensurations et vidéos de celles et ceux qui travaillent avec nous.", "Fotos, Maße und Videos der Menschen, die mit uns arbeiten."],
-  "La nostra web TV: dirette e video.": ["Our web TV: live streams and videos.", "Notre web TV~: des directs et des vidéos.", "Unser Web-TV: Livestreams und Videos."],
+  "Volti, spazi, storie.": ["Faces, spaces, stories.", "Visages, lieux, histoires.", "Gesichter, Räume, Storys."],
+  "Tutti i profili →": ["All profiles →", "Tous les profils →", "Alle Profile →"],
+  "Modelle, modelli e talent: foto, video e caratteristiche.": ["Models and talent: photos, videos and details.", "Mannequins et talents~: photos, vidéos et caractéristiques.", "Models und Talents: Fotos, Videos und Steckbriefe."],
+  "La nostra web TV con video e dirette.": ["Our web TV, with videos and live streams.", "Notre web TV, avec des vidéos et des directs.", "Unser Web-TV mit Videos und Livestreams."],
+  "Entra": ["Join", "Rejoignez", "Jetzt"],
+  "nel team.": ["the team.", "l’équipe.", "ins Team."],
+  "Sei una modella, una hostess o un artista? Candidati →": ["Are you a model, a hostess or an artist? Apply →", "Mannequin, hôtesse ou artiste~? Postulez →", "Sind Sie Model, Hostess oder Künstler? Bewerben Sie sich →"],
+  "A Milano, in tutta Italia e in Europa.": ["In Milan, across Italy and in Europe.", "À Milan, dans toute l’Italie et en Europe.", "In Mailand, ganz Italien und Europa."],
+  "Il gusto fa la differenza.": ["Taste makes the difference.", "Le goût fait la différence.", "Der Geschmack macht den Unterschied."],
+  "Notizie e annunci": ["News and updates", "Actualités et annonces", "Neues und Mitteilungen"],
+  "I comunicati ufficiali dell’agenzia →": ["The agency’s official press releases →", "Les communiqués officiels de l’agence →", "Die offiziellen Pressemitteilungen der Agentur →"],
   "Quanto costa?": ["How much does it cost?", "Combien ça coûte~?", "Was kostet das?"],
   "Scegli i servizi e vedi subito una stima, IVA inclusa.": ["Choose the services and see an estimate straight away, VAT included.", "Choisissez les services et voyez tout de suite une estimation, TVA comprise.", "Wählen Sie die Leistungen und sehen Sie sofort einen Richtpreis inklusive MwSt."],
   "Calcola il preventivo": ["Work out the cost", "Calculer le devis", "Preis berechnen"],
   "Modelle, hostess e artisti possono candidarsi da qui.": ["Models, hostesses and artists can apply here.", "Mannequins, hôtesses et artistes peuvent postuler ici.", "Models, Hostessen und Künstler können sich hier bewerben."],
   "Candidati": ["Apply", "Postuler", "Jetzt bewerben"],
-  "Eventi, service, talent e contenuti a Milano": ["Events, production, talent and content in Milan", "Événements, technique, talents et contenus à Milan", "Events, Technik, Talents und Content in Mailand"],
+  "Eventi, service, talent e contenuti in Italia e in Europa": ["Events, production, talent and content in Italy and Europe", "Événements, technique, talents et contenus en Italie et en Europe", "Events, Technik, Talents und Content in Italien und Europa"],
   "I nostri volti": ["Our faces", "Nos visages", "Unsere Gesichter"],
   "Video di presentazione": ["Introductory video", "Vidéo de présentation", "Vorstellungsvideo"],
   "Precedente": ["Previous", "Précédente", "Zurück"],
@@ -75,7 +84,7 @@ const PAROLE = {
   "Galleria": ["Gallery", "Galerie", "Galerie"],
 
   // Comuni alle pagine dei servizi
-  "Dicci data, luogo, numero di ospiti e cosa ti serve.": ["Tell us the date, the place, how many guests and what you need.", "Donnez-nous la date, le lieu, le nombre d’invités et ce qu’il vous faut.", "Nennen Sie uns Datum, Ort, Gästezahl und was Sie brauchen."],
+  "Dicci data, luogo, numero di ospiti e cosa ti serve.": ["Tell us the date, the place, how many guests and what you need.", "Indiquez-nous la date, le lieu, le nombre d’invités et ce dont vous avez besoin.", "Nennen Sie uns Datum, Ort, Gästezahl und was Sie brauchen."],
   "Foto": ["Photos", "Photos", "Fotos"],
   "Chiedi un preventivo": ["Get a quote", "Demander un devis", "Angebot anfordern"],
 
@@ -87,7 +96,7 @@ const PAROLE = {
   "Palchi, americane, pedane e allestimenti.": ["Stages, trusses, platforms and set builds.", "Scènes, ponts lumière, praticables et décors.", "Bühnen, Traversen, Podeste und Aufbauten."],
   "Fumo, coriandoli e fiamme fredde, dove la location li permette.": ["Smoke, confetti and cold sparks, where the venue allows them.", "Fumée, confettis et étincelles froides, là où le lieu les autorise.", "Nebel, Konfetti und Kaltfunken, wo die Location es erlaubt."],
   "Vedi il materiale": ["See the equipment", "Voir le matériel", "Equipment ansehen"],
-  "Audio, video, luci, strutture ed effetti speciali per eventi a Milano, dal progetto allo smontaggio.": ["Sound, video, lighting, staging and special effects for events in Milan, from the first plan to the load-out.", "Son, vidéo, lumière, structures et effets spéciaux pour vos événements à Milan, de la conception au démontage.", "Ton, Video, Licht, Bühnenbau und Spezialeffekte für Events in Mailand, von der Planung bis zum Abbau."],
+  "Audio, video, luci, strutture ed effetti speciali per eventi in Italia e in Europa, dal progetto allo smontaggio.": ["Sound, video, lighting, staging and special effects for events in Italy and across Europe, from the first plan to the load-out.", "Son, vidéo, lumière, structures et effets spéciaux pour vos événements en Italie et en Europe, de la conception au démontage.", "Ton, Video, Licht, Bühnenbau und Spezialeffekte für Events in Italien und Europa, von der Planung bis zum Abbau."],
   "Audio": ["Sound", "Son", "Ton"],
   "Video": ["Video", "Vidéo", "Video"],
   "Luci": ["Lighting", "Lumière", "Licht"],
@@ -166,7 +175,7 @@ const PAROLE = {
   "Il video non è riproducibile in questo browser o non è disponibile.": ["This video can’t be played in this browser or isn’t available.", "Cette vidéo ne peut pas être lue dans ce navigateur ou n’est pas disponible.", "Das Video lässt sich in diesem Browser nicht abspielen oder ist nicht verfügbar."],
 
   // Location
-  "Ecosistema, uno spazio con cucina vicino al Duomo di Milano.": ["Ecosistema, a space with a kitchen near Milan’s Duomo.", "Ecosistema, un espace avec cuisine près du Duomo de Milan.", "Ecosistema, ein Raum mit Küche in der Nähe des Mailänder Doms."],
+  "Ecosistema, uno spazio con cucina vicino al Duomo di Milano. Organizziamo eventi anche altrove, in tutta Italia e in Europa.": ["Ecosistema, a space with a kitchen near Milan’s Duomo. We also run events elsewhere, all over Italy and Europe.", "Ecosistema, un espace avec cuisine près du Duomo de Milan. Nous organisons aussi des événements ailleurs, partout en Italie et en Europe.", "Ecosistema, ein Raum mit Küche in der Nähe des Mailänder Doms. Wir organisieren Events auch anderswo, in ganz Italien und Europa."],
   "Ha una cucina a vista e si adatta a riunioni, shooting e cene. Capienza, dotazioni e date libere: chiedi a noi.": ["It has an open kitchen and works for meetings, shoots and dinners. Ask us about capacity, equipment and free dates.", "Il a une cuisine ouverte et convient aux réunions, aux shootings et aux dîners. Capacité, équipements, dates libres~: demandez-nous.", "Mit offener Küche, geeignet für Meetings, Shootings und Dinner. Kapazität, Ausstattung und freie Termine erfahren Sie bei uns."],
   "Sito di Ecosistema": ["Ecosistema website", "Site d’Ecosistema", "Website von Ecosistema"],
   "Meeting, presentazioni, lanci di prodotto e team building.": ["Meetings, presentations, product launches and team building.", "Réunions, présentations, lancements de produits et team building.", "Meetings, Präsentationen, Produktvorstellungen und Teambuilding."],
@@ -196,7 +205,7 @@ const PAROLE = {
   // Contatti
   "Compila il modulo, chiamaci o scrivici su WhatsApp.": ["Fill in the form, call us or message us on WhatsApp.", "Remplissez le formulaire, appelez-nous ou écrivez-nous sur WhatsApp.", "Füllen Sie das Formular aus, rufen Sie an oder schreiben Sie uns per WhatsApp."],
   "Ufficio": ["Office", "Bureau", "Büro"],
-  "Scrivi, chiama o manda un messaggio a GD Agency, Milano.": ["Write to, call or message GD Agency, Milan.", "Écrivez, appelez ou envoyez un message à GD Agency, à Milan.", "Schreiben Sie GD Agency in Mailand, rufen Sie an oder schicken Sie eine Nachricht."],
+  "Scrivi, chiama o manda un messaggio a GD Agency.": ["Write to, call or message GD Agency.", "Écrivez, appelez ou envoyez un message à GD Agency.", "Schreiben Sie GD Agency, rufen Sie an oder schicken Sie eine Nachricht."],
   "Nome e cognome": ["Full name", "Nom et prénom", "Vor- und Nachname"],
   "E-mail": ["Email", "E-mail", "E-Mail"],
   "Messaggio": ["Message", "Message", "Nachricht"],
@@ -207,7 +216,7 @@ const PAROLE = {
 
   // Preventivo
   "Scegli i servizi per il tuo evento e guarda subito la stima.": ["Choose the services for your event and see the estimate straight away.", "Choisissez les services pour votre événement et voyez tout de suite l’estimation.", "Wählen Sie die Leistungen für Ihr Event und sehen Sie sofort den Richtpreis."],
-  "Preventivo veloce": ["Quick quote", "Devis rapide", "Angebot in Kürze"],
+  "Preventivo veloce": ["Quick quote", "Devis rapide", "Schnelles Angebot"],
   "Scegli i servizi: la stima si aggiorna subito.": ["Choose the services: the estimate updates as you go.", "Choisissez les services~: l’estimation se met à jour aussitôt.", "Wählen Sie die Leistungen: Der Richtpreis passt sich sofort an."],
   "La tua stima": ["Your estimate", "Votre estimation", "Ihr Richtpreis"],
   "Invia la richiesta": ["Send your request", "Envoyer la demande", "Anfrage senden"],
@@ -306,6 +315,9 @@ const PAROLE = {
   "Quali dati raccogliamo, perché, e come farli correggere o cancellare.": ["What we collect, why, and how to have it corrected or deleted.", "Les données que nous recueillons, pourquoi, et comment les faire corriger ou supprimer.", "Welche Daten wir erheben, wozu, und wie Sie sie berichtigen oder löschen lassen."],
 
   // Risposte dei server
+  "Con questa email c’è già una candidatura. Entra dall’Area riservata per seguirla.": ["There’s already an application with this email. Log in to follow it.", "Une candidature existe déjà avec cette adresse e-mail. Connectez-vous pour la suivre.", "Mit dieser E-Mail-Adresse gibt es schon eine Bewerbung. Melden Sie sich an, um sie zu verfolgen."],
+  "Troppi tentativi. Riprova più tardi.": ["Too many attempts. Please try again later.", "Trop de tentatives. Réessayez plus tard.", "Zu viele Versuche. Bitte versuchen Sie es später noch einmal."],
+  "Talent (uno solo)": ["Talent", "Talent", "Talent"],
   "Server non raggiungibile.": ["We can’t reach the server. Please try again shortly.", "Le serveur ne répond pas. Réessayez dans un instant.", "Der Server ist nicht erreichbar. Bitte gleich noch einmal versuchen."],
   "Errore del server.": ["Something went wrong on our side. Please try again shortly.", "Une erreur est survenue de notre côté. Réessayez dans un instant.", "Bei uns ist etwas schiefgelaufen. Bitte gleich noch einmal versuchen."],
   "Email non valida.": ["Invalid email address.", "Adresse e-mail non valide.", "Ungültige E-Mail-Adresse."],

@@ -16,7 +16,7 @@
   box.addEventListener('click', e => { if (e.target === box) box.close(); });
 
   let sezioni;
-  try { ({ sezioni } = await (await import('./lumia.js')).api('materiale')); } catch { return; }
+  try { ({ sezioni } = await (await import('./lumia.js?v=b0b8a1fb')).api('materiale')); } catch { return; }
   document.querySelectorAll('[data-materiale]').forEach(card => {
     const voci = sezioni?.[card.dataset.materiale] || [];
     if (!voci.length) return;

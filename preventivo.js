@@ -1,5 +1,5 @@
-import { api, el, messaggio } from './comune.js';
-import { UNITA, calcola, euro } from './preventivo.mjs';
+import { api, el, messaggio } from './comune.js?v=b0b8a1fb';
+import { UNITA, calcola, euro } from './preventivo.mjs?v=b0b8a1fb';
 
 const modulo = document.querySelector('#preventivo');
 let listino = { voci: [], iva: 22 };

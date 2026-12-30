@@ -1,4 +1,4 @@
-import { api, messaggio } from './comune.js';
+import { api, messaggio } from './comune.js?v=b0b8a1fb';
 
 const modulo = document.querySelector('#contatto');
 modulo.addEventListener('submit', async e => {

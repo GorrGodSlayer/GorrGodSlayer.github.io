@@ -1,4 +1,4 @@
-import { api, el, messaggio } from './comune.js';
+import { api, el, messaggio } from './comune.js?v=b0b8a1fb';
 
 const box = document.querySelector('#comunicati');
 try {

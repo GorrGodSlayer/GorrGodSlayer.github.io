@@ -1,6 +1,6 @@
 // Video principale secondo il palinsesto (home e Content creation).
-import { api, el } from './comune.js';
-import { sorgente } from './video.mjs';
+import { api, el } from './comune.js?v=b0b8a1fb';
+import { sorgente } from './video.mjs?v=b0b8a1fb';
 
 function lettore(programmi) {
   const box = el('div', { className: 'onda-video' });

@@ -1,6 +1,6 @@
-import { CATEGORIE } from './campi.mjs';
-import { el, messaggio, disegnaCampi } from './comune.js';
-import { candidati, mandaFoto } from './lumia.js';
+import { CATEGORIE } from './campi.mjs?v=b0b8a1fb';
+import { el, messaggio, disegnaCampi } from './comune.js?v=b0b8a1fb';
+import { candidati, mandaFoto } from './lumia.js?v=b0b8a1fb';
 
 const modulo = document.querySelector('#modulo');
 modulo.querySelectorAll('[data-campi]').forEach(d => disegnaCampi(d, {}, d.dataset.campi.split(' ')));

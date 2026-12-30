@@ -1,7 +1,7 @@
 // Mostra le immagini scelte dall'amministratore (da Lumia).
 (async () => {
   let c;
-  try { c = await (await import('./lumia.js')).api('contenuti'); } catch { return; }
+  try { c = await (await import('./lumia.js?v=b0b8a1fb')).api('contenuti'); } catch { return; }
   for (const [posto, url] of Object.entries(c.immagini || {})) {
     document.querySelectorAll(`[data-img="${posto}"]`).forEach(i => {
       i.src = url;

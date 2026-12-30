@@ -24,3 +24,11 @@ if (foto) {
   addEventListener('resize', segui);
   segui();
 }
+
+// Home: i riquadri di "Volti, spazi, storie" salgono al loro posto la prima volta che si vedono.
+if (document.querySelector('.storie') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const arriva = new IntersectionObserver(voci => voci.forEach(v => {
+    if (v.isIntersecting) { v.target.classList.remove('sotto-riga'); arriva.unobserve(v.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.titolo, .tessera').forEach(e => { e.classList.add('sotto-riga'); arriva.observe(e); });
+}

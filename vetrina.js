@@ -1,5 +1,5 @@
 // Vetrina pubblica: i portfolio che l'ufficio ha approvato in Lumia. vetrina.html?c=hostess apre una categoria, vetrina.html?m=anna-rossi un profilo.
-import { LUMIA, lumia } from './lumia.js';
+import { LUMIA, lumia } from './lumia.js?v=b0b8a1fb';
 
 const CARATTERISTICHE = [['height', 'Altezza', 'cm'], ['bust', 'Seno / torace', 'cm'], ['waist', 'Vita', 'cm'], ['hips', 'Fianchi', 'cm'], ['shoes', 'Scarpe'], ['size', 'Taglia'],
   ['hair', 'Capelli'], ['eyes', 'Occhi'], ['languages', 'Lingue'], ['city', 'Città'], ['skills', 'Talenti']];

@@ -1,4 +1,4 @@
-import { CAMPI } from './campi.mjs';
+import { CAMPI } from './campi.mjs?v=b0b8a1fb';
 
 export const el = (tag, proprieta = {}, ...figli) => {
   const n = Object.assign(document.createElement(tag), proprieta);
@@ -6,7 +6,7 @@ export const el = (tag, proprieta = {}, ...figli) => {
   return n;
 };
 
-export { api } from './lumia.js';
+export { api } from './lumia.js?v=b0b8a1fb';
 
 export function messaggio(testo, errore = false) {
   const m = document.querySelector('.msg');
