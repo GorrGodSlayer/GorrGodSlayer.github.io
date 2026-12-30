@@ -9,9 +9,9 @@ const conta = () => {
   modulo.querySelector('#conta').textContent = `${[...modulo.querySelectorAll('.zona input')].filter(i => i.files.length).length} di ${richieste.length}`;
 };
 modulo.querySelector('#foto').append(...richieste.map(c => {
-  const input = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', required: c !== 'Bikini', name: c });
+  const input = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', required: true, name: c });
   const anteprima = el('img', { alt: '', hidden: true });
-  const zona = el('label', { className: 'zona' }, el('strong', { textContent: c === 'Bikini' ? 'Bikini (facoltativa)' : c + ' *' }), anteprima, el('span', { textContent: 'Trascina qui o sfoglia' }), input);
+  const zona = el('label', { className: 'zona' }, el('strong', { textContent: c + ' *' }), anteprima, el('span', { textContent: 'Trascina qui o sfoglia' }), input);
   input.addEventListener('change', () => {
     if (anteprima.src) URL.revokeObjectURL(anteprima.src);
     const f = input.files[0];
@@ -49,7 +49,7 @@ modulo.addEventListener('submit', async e => {
   const bottone = modulo.querySelector('button.btn');
   const dati = Object.fromEntries([...new FormData(modulo)].filter(([, v]) => typeof v === 'string'));
   dati.privacy = modulo.privacy.checked;
-  const file = richieste.map(c => [c, modulo.elements[c].files[0]]).filter(([, f]) => f);
+  const file = richieste.map(c => [c, modulo.elements[c].files[0]]);
   if (file.some(([, f]) => f.size > 8 * 1024 * 1024)) return messaggio('Ogni foto deve stare sotto gli 8 MB.', true);
   bottone.disabled = true;
   let permesso, utente;

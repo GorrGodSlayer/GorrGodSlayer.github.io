@@ -20,7 +20,6 @@ const PAROLE = {
   "Per candidarti devi avere almeno 18 anni.": ["You need to be at least 18 to apply.", "Vous devez avoir au moins 18~ans pour postuler.", "Für eine Bewerbung müssen Sie mindestens 18 sein."],
   "Con questa email c'è già una candidatura. Entra dall'Area talent.": ["There’s already an application with this email. Use the talent login.", "Une candidature existe déjà avec cette adresse. Passez par l’Espace talents.", "Mit dieser E-Mail-Adresse gibt es schon eine Bewerbung. Bitte nutzen Sie den Talent-Login."],
   "Il tempo per aggiungere foto è finito.": ["The time to add photos has run out.", "Le délai pour ajouter des photos est écoulé.", "Die Zeit zum Hochladen von Fotos ist abgelaufen."],
-  "Bikini (facoltativa)": ["Bikini (optional)", "Bikini (facultatif)", "Bikini (freiwillig)"],
   "Il tuo nome utente è": ["Your username is", "Votre identifiant est", "Ihr Benutzername ist"],
   "Controlla la data di nascita.": ["Please check your date of birth.", "Vérifiez votre date de naissance.", "Bitte prüfen Sie Ihr Geburtsdatum."],
   "In questo momento le candidature sono chiuse.": ["We’re not taking applications at the moment.", "Les candidatures sont fermées pour le moment.", "Zurzeit nehmen wir keine Bewerbungen an."],
